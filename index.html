@@ -1,0 +1,1937 @@
+<!doctype html>
+<html lang="pt-BR" class="is-locked">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1a0805" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="Luiz Gustavo de Oliveira — Suporte em TI e estudante de Análise e Desenvolvimento de Sistemas em Taubaté, SP. Projetos em Python, Flask, Vue.js, Java, PostgreSQL e visão computacional."
+    />
+    <meta name="author" content="Luiz Gustavo de Oliveira" />
+    <meta name="robots" content="index, follow" />
+    <meta
+      name="keywords"
+      content="Luiz Gustavo de Oliveira, portfólio, desenvolvimento de software, estágio em TI, suporte em TI, Python, Flask, Vue.js, Java, PostgreSQL, SENAI, Taubaté"
+    />
+
+    <!-- Open Graph / Compartilhamento (LinkedIn, WhatsApp, Discord) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Luiz Gustavo de Oliveira" />
+    <meta property="og:title" content="Luiz Gustavo de Oliveira — TI &amp; Desenvolvimento de Sistemas" />
+    <meta
+      property="og:description"
+      content="Portfólio de Luiz Gustavo de Oliveira — Suporte em TI e Análise e Desenvolvimento de Sistemas (SENAI). Projetos em Python, Flask, Vue.js, Java, PostgreSQL e IA."
+    />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Luiz Gustavo de Oliveira — TI &amp; Desenvolvimento de Sistemas" />
+    <meta
+      name="twitter:description"
+      content="Suporte em TI e Análise e Desenvolvimento de Sistemas · Taubaté, SP."
+    />
+
+    <title>Luiz Gustavo de Oliveira — TI &amp; Desenvolvimento de Sistemas</title>
+
+    <!-- Fonts: Inter Variable + IBM Plex Sans Medium -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Favicon (monograma geométrico LG) -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231a0805'/%3E%3Cpath d='M16 3L29 16L16 29L3 16Z' fill='none' stroke='%23f2e3e0' stroke-width='1.9'/%3E%3Cpath d='M11 12v8h4.5M21 13.5a3.5 3.5 0 1 0 0 5v-2h-2.4' fill='none' stroke='%23f2e3e0' stroke-width='1.6' stroke-linecap='square'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <!-- Shared SVG Symbol Definitions -->
+    <svg aria-hidden="true" style="position: absolute; width: 0; height: 0; overflow: hidden">
+      <defs>
+        <!-- Brand Diamond Monogram (LG) -->
+        <symbol id="brand-mark" viewBox="0 0 32 32">
+          <path
+            d="M16 2.5L29.5 16L16 29.5L2.5 16Z"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linejoin="miter"
+          />
+          <!-- Geometric LG monogram nestled cleanly inside diamond -->
+          <path
+            d="M10.4 12.2v7.6h4.2"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="square"
+            stroke-linejoin="miter"
+          />
+          <path
+            d="M21.4 13.7a3.6 3.6 0 0 0-3.1-1.7 3.7 3.7 0 0 0-2.6 6.4 3.6 3.6 0 0 0 5.8-1v-1.2h-2.9"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.45"
+            stroke-linecap="square"
+            stroke-linejoin="miter"
+          />
+        </symbol>
+
+        <!-- Reusable Top-Right Diagonal Arrow ↗ -->
+        <symbol id="icon-arrow-tr" viewBox="0 0 12 12">
+          <path
+            d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="square"
+            stroke-linejoin="miter"
+          />
+        </symbol>
+
+        <!-- Isometric Glass Cube Gradients -->
+        <linearGradient id="isoTop" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#f8ece9" stop-opacity="0.62" />
+          <stop offset="55%" stop-color="#f2e3e0" stop-opacity="0.34" />
+          <stop offset="100%" stop-color="#bf8276" stop-opacity="0.22" />
+        </linearGradient>
+        <linearGradient id="isoLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#f2e3e0" stop-opacity="0.22" />
+          <stop offset="100%" stop-color="#280a05" stop-opacity="0.38" />
+        </linearGradient>
+        <linearGradient id="isoRight" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#f2e3e0" stop-opacity="0.16" />
+          <stop offset="100%" stop-color="#140402" stop-opacity="0.52" />
+        </linearGradient>
+
+        <!-- Red Accent Isometric Cube Gradients -->
+        <linearGradient id="redTop" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#ff3b14" stop-opacity="0.62" />
+          <stop offset="100%" stop-color="#b81000" stop-opacity="0.32" />
+        </linearGradient>
+        <linearGradient id="redLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#ff2200" stop-opacity="0.36" />
+          <stop offset="100%" stop-color="#5c0600" stop-opacity="0.45" />
+        </linearGradient>
+        <linearGradient id="redRight" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#e01700" stop-opacity="0.28" />
+          <stop offset="100%" stop-color="#3a0300" stop-opacity="0.58" />
+        </linearGradient>
+
+        <!-- Glow Filters -->
+        <filter id="glowRed" x="-60%" y="-60%" width="220%" height="220%">
+          <feGaussianBlur stdDeviation="5" result="b" />
+          <feMerge>
+            <feMergeNode in="b" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+        <filter id="glowWhite" x="-80%" y="-80%" width="260%" height="260%">
+          <feGaussianBlur stdDeviation="2.5" result="b" />
+          <feMerge>
+            <feMergeNode in="b" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+      </defs>
+    </svg>
+
+    <!-- Preloader Curtain -->
+    <div id="preloader" class="preloader" aria-hidden="true">
+      <div class="preloader__inner">
+        <div class="preloader__logo">
+          <svg class="logo__mark" width="24" height="24"><use href="#brand-mark" /></svg>
+          <span>Luiz Gustavo</span>
+        </div>
+        <div class="preloader__bar">
+          <div class="preloader__fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fixed WebGL Atmospheric Stage (Hero Copper Fibers -> Blurred Fog) -->
+    <div id="stage" class="stage" aria-hidden="true">
+      <div class="stage__fallback"></div>
+      <canvas id="stage-canvas" class="stage__canvas"></canvas>
+    </div>
+
+    <!-- Global Subtle Analog Film Grain Overlay -->
+    <div class="grain-overlay" aria-hidden="true"></div>
+
+    <!-- Custom Blend-Mode Cursor -->
+    <div id="cursor" class="cursor" aria-hidden="true">
+      <div class="cursor__dot"></div>
+    </div>
+
+    <!-- Véu escuro cinematográfico antes de clicar na caixa LG -->
+    <div id="entry-veil" class="entry-veil" aria-hidden="true"></div>
+
+    <!-- Portal 3D isométrico (animação de mergulho para dentro da caixa LG ao clicar) -->
+    <div id="portal-tunnel" class="portal-tunnel" aria-hidden="true">
+      <div class="portal-tunnel__flash"></div>
+
+      <!-- 4 molduras hexagonais/isométricas de profundidade passando pela câmera -->
+      <svg class="portal-frame portal-frame--1" viewBox="0 0 120 138" fill="none">
+        <polygon points="60,2 118,35.5 118,102.5 60,136 2,102.5 2,35.5" stroke="rgba(242,227,224,0.88)" stroke-width="0.9" />
+        <polyline points="2,35.5 60,69 118,35.5" stroke="rgba(242,227,224,0.38)" stroke-width="0.65" />
+        <line x1="60" y1="69" x2="60" y2="136" stroke="rgba(242,227,224,0.45)" stroke-width="0.65" />
+      </svg>
+
+      <svg class="portal-frame portal-frame--2" viewBox="0 0 120 138" fill="none">
+        <polygon points="60,2 118,35.5 118,102.5 60,136 2,102.5 2,35.5" stroke="rgba(255,112,56,0.72)" stroke-width="0.8" />
+        <polygon points="60,2 118,35.5 60,69 2,35.5" fill="rgba(242,227,224,0.05)" />
+        <g stroke="rgba(242,227,224,0.28)" stroke-width="0.55" stroke-dasharray="3 3">
+          <line x1="60" y1="2" x2="60" y2="69" />
+          <line x1="60" y1="69" x2="2" y2="102.5" />
+          <line x1="60" y1="69" x2="118" y2="102.5" />
+        </g>
+      </svg>
+
+      <svg class="portal-frame portal-frame--3" viewBox="0 0 120 138" fill="none">
+        <polygon points="60,2 118,35.5 118,102.5 60,136 2,102.5 2,35.5" stroke="rgba(242,227,224,0.58)" stroke-width="0.7" />
+        <polyline points="2,35.5 60,69 118,35.5" stroke="rgba(255,96,40,0.32)" stroke-width="0.55" />
+      </svg>
+
+      <svg class="portal-frame portal-frame--4" viewBox="0 0 120 138" fill="none">
+        <polygon points="60,2 118,35.5 118,102.5 60,136 2,102.5 2,35.5" stroke="rgba(255,86,32,0.48)" stroke-width="0.65" stroke-dasharray="4 3" />
+      </svg>
+
+      <!-- Clone do próprio cubo de vidro que avança e envolve a tela -->
+      <svg class="portal-cube" viewBox="0 0 84 96" fill="none">
+        <polygon points="42,4 80,26 42,48 4,26" fill="rgba(248,236,233,0.16)" />
+        <polygon points="4,26 42,48 42,92 4,70" fill="rgba(242,227,224,0.09)" />
+        <polygon points="80,26 42,48 42,92 80,70" fill="rgba(40,12,6,0.22)" />
+        <polygon
+          points="42,4 80,26 80,70 42,92 4,70 4,26"
+          stroke="rgba(255,244,240,0.96)"
+          stroke-width="1.05"
+          stroke-linejoin="round"
+        />
+        <polyline points="4,26 42,48 80,26" stroke="rgba(255,232,222,0.68)" stroke-width="0.8" />
+        <line x1="42" y1="48" x2="42" y2="92" stroke="rgba(255,232,222,0.72)" stroke-width="0.85" />
+        <text
+          class="iso-label"
+          transform="translate(47, 79) skewY(-30)"
+          font-size="13.5"
+          letter-spacing="-0.06em"
+        >
+          LG
+        </text>
+      </svg>
+    </div>
+
+    <!-- Fixed Site Header -->
+    <header class="site-header">
+      <div class="site-header__left">
+        <a href="#home" class="logo" aria-label="Luiz Gustavo — Início">
+          <svg class="logo__mark"><use href="#brand-mark" /></svg>
+          <span class="logo__wordmark">Luiz Gustavo</span>
+        </a>
+      </div>
+
+      <!-- Centered minimal 2-line hamburger (revealed on scroll & mobile) -->
+      <button
+        id="burger-btn"
+        class="burger"
+        type="button"
+        aria-label="Abrir menu de navegação"
+        aria-expanded="false"
+        aria-controls="menu"
+      >
+        <span class="burger__line"></span>
+        <span class="burger__line"></span>
+      </button>
+
+      <div class="site-header__right">
+        <nav class="nav__links" aria-label="Navegação principal">
+          <a href="#home" class="nav__link is-active" data-nav-target="home" data-scramble>
+            <span data-scramble-text>Início</span><span class="nav-star">*</span>,
+          </a>
+          <a href="#projetos" class="nav__link" data-nav-target="projetos" data-scramble>
+            <span data-scramble-text>Projetos</span><span class="nav-star"></span>,
+          </a>
+          <a href="#stack" class="nav__link" data-nav-target="stack" data-scramble>
+            <span data-scramble-text>Stack</span><span class="nav-star"></span>,
+          </a>
+          <a href="#trajetoria" class="nav__link" data-nav-target="trajetoria" data-scramble>
+            <span data-scramble-text>Trajetória</span><span class="nav-star"></span>,
+          </a>
+          <a href="#sobre" class="nav__link" data-nav-target="sobre" data-scramble>
+            <span data-scramble-text>Perfil</span><span class="nav-star"></span>,
+          </a>
+        </nav>
+
+        <button type="button" class="cta-link" data-open-modal data-scramble>
+          <span data-scramble-text>Falar comigo</span>
+          <svg class="cta-link__arrow" aria-hidden="true"><use href="#icon-arrow-tr" /></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Centered Glassmorphic Dropdown Menu -->
+    <nav id="menu" class="menu" aria-label="Menu do site">
+      <div class="menu__head">
+        <span class="menu__label">Navegação</span>
+        <button id="menu-close" class="menu__close" type="button" aria-label="Fechar menu">✕</button>
+      </div>
+      <ul class="menu__list">
+        <li class="menu__item">
+          <a href="#home" class="menu__link is-active" data-nav-target="home" data-scramble>
+            <span data-scramble-text>Início</span><span class="nav-star">*</span>,
+          </a>
+        </li>
+        <li class="menu__item">
+          <a href="#projetos" class="menu__link" data-nav-target="projetos" data-scramble>
+            <span data-scramble-text>Projetos</span><span class="nav-star"></span>,
+          </a>
+        </li>
+        <li class="menu__item">
+          <a href="#stack" class="menu__link" data-nav-target="stack" data-scramble>
+            <span data-scramble-text>Stack</span><span class="nav-star"></span>,
+          </a>
+        </li>
+        <li class="menu__item">
+          <a href="#trajetoria" class="menu__link" data-nav-target="trajetoria" data-scramble>
+            <span data-scramble-text>Trajetória</span><span class="nav-star"></span>,
+          </a>
+        </li>
+        <li class="menu__item">
+          <a href="#sobre" class="menu__link" data-nav-target="sobre" data-scramble>
+            <span data-scramble-text>Perfil</span><span class="nav-star"></span>,
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <main class="page">
+      <!-- =========================================
+           SEÇÃO 1 — HERO (#home)
+           ========================================= -->
+      <section id="home" class="hero">
+        <!-- Crosshair Axes -->
+        <div class="hero__axes" aria-hidden="true">
+          <div class="hero__axis-h"></div>
+          <div class="hero__axis-v"></div>
+        </div>
+
+        <!-- Centered Radiating Vector Rays + Interactive 3D Frosted Glass Isometric Cube (LG) -->
+        <div class="hero__centerpiece">
+          <svg class="hero__rays" viewBox="0 0 560 460" fill="none" aria-hidden="true">
+            <g stroke="rgba(242,227,224,0.34)" stroke-width="0.75">
+              <line x1="252" y1="210" x2="66" y2="92" />
+              <polyline points="72,91 66,92 68,97" />
+              <line x1="266" y1="196" x2="218" y2="148" />
+              <polyline points="223,148 218,148 218,153" />
+              <line x1="302" y1="196" x2="444" y2="18" />
+              <polyline points="438,19 444,18 444,24" />
+              <line x1="314" y1="212" x2="416" y2="152" />
+              <polyline points="410,151 416,152 414,157" />
+              <line x1="246" y1="248" x2="140" y2="314" />
+              <polyline points="146,315 140,314 142,309" />
+              <line x1="262" y1="262" x2="146" y2="388" />
+              <polyline points="152,387 146,388 147,382" />
+              <line x1="312" y1="250" x2="472" y2="338" />
+              <polyline points="466,339 472,338 470,333" />
+            </g>
+          </svg>
+
+          <!-- Anéis orbitais de pulso (estado inicial) + ondas de choque ao clicar -->
+          <div class="entry-rings" aria-hidden="true">
+            <span class="entry-ring entry-ring--a"></span>
+            <span class="entry-ring entry-ring--b"></span>
+            <span class="entry-ring entry-ring--dashed"></span>
+          </div>
+          <div class="entry-burst" aria-hidden="true">
+            <span class="entry-burst__glow"></span>
+            <span class="entry-burst__wave entry-burst__wave--1"></span>
+            <span class="entry-burst__wave entry-burst__wave--2"></span>
+          </div>
+
+          <button
+            id="hero-cube-btn"
+            type="button"
+            class="hero__cube-wrap"
+            aria-label="Clique na caixa LG para iniciar o site"
+          >
+            <span class="hero__cube-aura" aria-hidden="true"></span>
+            <div class="hero__cube-glass" aria-hidden="true"></div>
+            <svg id="hero-cube-svg" class="hero__cube-svg" viewBox="0 0 84 96" fill="none" aria-hidden="true">
+              <g stroke="rgba(242,227,224,0.34)" stroke-width="0.7" stroke-dasharray="2.4 2.4">
+                <line x1="42" y1="4" x2="42" y2="50" />
+                <line x1="42" y1="50" x2="4" y2="70" />
+                <line x1="42" y1="50" x2="80" y2="70" />
+              </g>
+              <polygon points="42,4 80,26 42,48 4,26" fill="url(#isoTop)" />
+              <polygon points="4,26 42,48 42,92 4,70" fill="url(#isoLeft)" />
+              <polygon points="80,26 42,48 42,92 80,70" fill="url(#isoRight)" />
+              <polygon
+                points="42,4 80,26 80,70 42,92 4,70 4,26"
+                stroke="rgba(242,227,224,0.9)"
+                stroke-width="0.95"
+                stroke-linejoin="round"
+              />
+              <polyline
+                points="4,26 42,48 80,26"
+                stroke="rgba(242,227,224,0.72)"
+                stroke-width="0.85"
+              />
+              <line x1="42" y1="48" x2="42" y2="92" stroke="rgba(242,227,224,0.85)" stroke-width="0.95" />
+              <!-- Skewed LG monogram on right face -->
+              <text
+                class="iso-label"
+                transform="translate(47, 79) skewY(-30)"
+                font-size="13.5"
+                letter-spacing="-0.06em"
+              >
+                LG
+              </text>
+            </svg>
+          </button>
+
+          <!-- Indicação minimalista exibida apenas antes do clique -->
+          <div id="entry-prompt" class="entry-prompt" aria-hidden="true">
+            <span class="entry-prompt__stem"></span>
+            <span class="entry-prompt__tag">
+              <span class="entry-prompt__dot"></span>
+              <span>Clique na caixa para entrar</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Left Mid Heading Group -->
+        <div class="hero__heading-group">
+          <p class="hero__label">
+            <span class="reveal-line">Suporte em TI &nbsp;|&nbsp; Análise e Desenvolvimento de Sistemas</span>
+          </p>
+          <h1 class="hero__title">
+            <span class="reveal-line" data-delay="1">Luiz Gustavo</span><br />
+            <span class="reveal-line" data-delay="2">de Oliveira</span>
+          </h1>
+        </div>
+
+        <!-- Far-Right Social Rail (anchored just below horizontal middle axis) -->
+        <nav class="hero__socials" aria-label="Redes sociais e currículo Lattes">
+          <span class="hero__socials-pin" aria-hidden="true">
+            <span class="hero__socials-dot"></span>
+            <span class="hero__socials-stem"></span>
+          </span>
+
+          <a
+            href="https://www.instagram.com/acc.gustavo"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-btn"
+            aria-label="Instagram de Luiz Gustavo"
+          >
+            <span class="social-btn__label" aria-hidden="true">Instagram</span>
+            <svg class="social-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4.1" />
+              <circle cx="17.4" cy="6.6" r="0.9" fill="currentColor" stroke="none" />
+            </svg>
+          </a>
+
+          <a
+            href="https://github.com/lg-devhub"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-btn"
+            aria-label="GitHub de Luiz Gustavo"
+          >
+            <span class="social-btn__label" aria-hidden="true">GitHub</span>
+            <svg class="social-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" />
+            </svg>
+          </a>
+
+          <a
+            href="https://www.linkedin.com/in/luiz-gustavo-de-oliveira-abab43259"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-btn"
+            aria-label="LinkedIn de Luiz Gustavo"
+          >
+            <span class="social-btn__label" aria-hidden="true">LinkedIn</span>
+            <svg class="social-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 8a5.5 5.5 0 0 1 5.5 5.5V20h-3.6v-6.1a2 2 0 0 0-4 0V20h-3.6v-6.5A5.5 5.5 0 0 1 16 8z" />
+              <rect x="2.8" y="9" width="3.6" height="11" />
+              <circle cx="4.6" cy="4.8" r="1.9" />
+            </svg>
+          </a>
+
+          <a
+            href="https://busca-cv-lattes.cnpq.br/curriculo/5183767995308098"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-btn"
+            aria-label="Currículo Lattes de Luiz Gustavo"
+          >
+            <span class="social-btn__label" aria-hidden="true">Lattes</span>
+            <!-- Símbolo estilizado da Plataforma Lattes (CNPq) -->
+            <svg class="social-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="13.2" cy="6.2" r="2.1" fill="currentColor" stroke="none" />
+              <path d="M8.8 4.4C4.9 6.6 3.7 11.4 5.9 15.3c2.1 3.7 6.8 5.2 11 3.7-2.6.2-5.4-.9-6.9-3.6-1.5-2.7-1.1-6.2 1.1-8.5" />
+              <path d="M18.6 10.6c1 2.8-.1 6-2.7 7.6 1.2-1.8 1.4-4.1.4-6-.7-1.3-1.9-2.2-3.3-2.6" />
+              <path d="M6.4 18.8c3.1 2.3 7.8 2.4 11.8.2" />
+            </svg>
+          </a>
+        </nav>
+
+        <!-- Bottom Copy & Contact -->
+        <div class="hero__bottom">
+          <p class="hero__text">
+            Buscando estágio em tecnologia com foco em desenvolvimento de software, arquitetura de
+            sistemas e operações de TI — Taubaté, SP.
+          </p>
+          <a href="mailto:ogusta321@gmail.com" class="hero__contact" data-scramble>
+            <span data-scramble-text>ogusta321@gmail.com</span>
+            <span class="hero__corner-glyph" aria-hidden="true"></span>
+          </a>
+        </div>
+      </section>
+
+      <!-- =========================================
+           SEÇÃO 2 — PROJETOS (#projetos)
+           ========================================= -->
+      <section id="projetos" class="problem">
+        <div class="problem__container">
+          <header class="problem__header" data-reveal>
+            <span class="tag">Projetos</span>
+            <h2 class="problem__title">
+              <span class="title-grad reveal-line">Soluções pensadas para</span>
+              <span class="title-accent reveal-line" data-delay="1">necessidades reais</span>
+            </h2>
+          </header>
+
+          <div class="problem__cards">
+            <!-- Projeto 01: Catequese -->
+            <article class="pcard corners is-active">
+              <span class="corner corner--tl" aria-hidden="true"></span>
+              <span class="corner corner--tr" aria-hidden="true"></span>
+              <span class="corner corner--bl" aria-hidden="true"></span>
+              <span class="corner corner--br" aria-hidden="true"></span>
+
+              <div class="pcard__copy">
+                <div class="pcard__top">
+                  <div class="step-badge">
+                    <span class="step-badge__lead">
+                      <span class="step-badge__dot"></span>
+                      <span class="step-badge__stem"></span>
+                    </span>
+                    <span class="tag tag--num">01</span>
+                  </div>
+                  <h3 class="pcard__title">Gestão de Inscrições<br />em Catequese</h3>
+                </div>
+                <div class="pcard__desc">
+                  <p>
+                    Plataforma desenvolvida para simplificar e automatizar inscrições, organizar
+                    turmas e acompanhar catequizandos da paróquia.
+                  </p>
+                  <div class="pcard__stack">
+                    <span class="mini-chip">Python</span>
+                    <span class="mini-chip">Flask</span>
+                    <span class="mini-chip">APIs REST</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pcard__media">
+                <svg
+                  class="pcard__svg"
+                  viewBox="0 0 463 454"
+                  fill="none"
+                  aria-label="Arquitetura em três camadas: Python, Flask e APIs REST"
+                >
+                  <line x1="224" y1="68" x2="224" y2="394" stroke="rgba(242,227,224,0.14)" stroke-width="0.8" />
+                  <line x1="56" y1="224" x2="392" y2="224" stroke="rgba(242,227,224,0.14)" stroke-width="0.8" />
+                  <line x1="130" y1="272" x2="320" y2="144" stroke="rgba(242,227,224,0.16)" stroke-width="0.8" stroke-dasharray="3 3" />
+
+                  <!-- Cube 1: Python -->
+                  <g transform="translate(88, 226)">
+                    <polygon points="42,0 82,23 42,46 2,23" fill="url(#isoTop)" />
+                    <polygon points="2,23 42,46 42,92 2,69" fill="url(#isoLeft)" />
+                    <polygon points="82,23 42,46 42,92 82,69" fill="url(#isoRight)" />
+                    <polygon points="42,0 82,23 82,69 42,92 2,69 2,23" stroke="rgba(242,227,224,0.88)" stroke-width="0.9" />
+                    <polyline points="2,23 42,46 82,23" stroke="rgba(242,227,224,0.68)" stroke-width="0.8" />
+                    <line x1="42" y1="46" x2="42" y2="92" stroke="rgba(242,227,224,0.85)" stroke-width="0.9" />
+                    <text class="iso-label iso-label--sm" transform="translate(46, 64) skewY(-30)">PYTHON</text>
+                  </g>
+
+                  <!-- Cube 2: Flask -->
+                  <g transform="translate(182, 162)">
+                    <polygon points="42,0 82,23 42,46 2,23" fill="url(#isoTop)" />
+                    <polygon points="2,23 42,46 42,92 2,69" fill="url(#isoLeft)" />
+                    <polygon points="82,23 42,46 42,92 82,69" fill="url(#isoRight)" />
+                    <polygon points="42,0 82,23 82,69 42,92 2,69 2,23" stroke="rgba(242,227,224,0.88)" stroke-width="0.9" />
+                    <polyline points="2,23 42,46 82,23" stroke="rgba(242,227,224,0.68)" stroke-width="0.8" />
+                    <line x1="42" y1="46" x2="42" y2="92" stroke="rgba(242,227,224,0.85)" stroke-width="0.9" />
+                    <text class="iso-label iso-label--sm" transform="translate(47, 64) skewY(-30)">FLASK</text>
+                  </g>
+
+                  <!-- Cube 3: REST -->
+                  <g transform="translate(278, 98)">
+                    <polygon points="42,0 82,23 42,46 2,23" fill="url(#isoTop)" />
+                    <polygon points="2,23 42,46 42,92 2,69" fill="url(#isoLeft)" />
+                    <polygon points="82,23 42,46 42,92 82,69" fill="url(#isoRight)" />
+                    <polygon points="42,0 82,23 82,69 42,92 2,69 2,23" stroke="rgba(242,227,224,0.88)" stroke-width="0.9" />
+                    <polyline points="2,23 42,46 82,23" stroke="rgba(242,227,224,0.68)" stroke-width="0.8" />
+                    <line x1="42" y1="46" x2="42" y2="92" stroke="rgba(242,227,224,0.85)" stroke-width="0.9" />
+                    <text class="iso-label iso-label--sm" transform="translate(49, 64) skewY(-30)">REST</text>
+                  </g>
+                </svg>
+
+                <!-- Automated entities cycling pills -->
+                <div class="pcard__fields" aria-hidden="true">
+                  <div class="field-pill is-lit">
+                    <span class="field-pill__tab"></span>
+                    <span>Inscrições</span>
+                  </div>
+                  <div class="field-pill">
+                    <span class="field-pill__tab"></span>
+                    <span>Turmas</span>
+                  </div>
+                  <div class="field-pill">
+                    <span class="field-pill__tab"></span>
+                    <span>Catequizandos</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Projeto 02: ShelfScanner AI (Flipped Layout) -->
+            <article class="pcard pcard--flip corners">
+              <span class="corner corner--tl" aria-hidden="true"></span>
+              <span class="corner corner--tr" aria-hidden="true"></span>
+              <span class="corner corner--bl" aria-hidden="true"></span>
+              <span class="corner corner--br" aria-hidden="true"></span>
+
+              <div class="pcard__copy">
+                <div class="pcard__top">
+                  <div class="step-badge">
+                    <span class="step-badge__lead">
+                      <span class="step-badge__dot"></span>
+                      <span class="step-badge__stem"></span>
+                    </span>
+                    <span class="tag tag--num">02</span>
+                  </div>
+                  <h3 class="pcard__title">ShelfScanner AI</h3>
+                </div>
+                <div class="pcard__desc">
+                  <p>
+                    Projeto de visão computacional baseado em inteligência artificial que extrai
+                    textos de imagens de estantes de livros por meio de OCR e consulta APIs externas
+                    para obter informações sobre as obras.
+                  </p>
+                  <div class="pcard__stack">
+                    <span class="mini-chip">Python</span>
+                    <span class="mini-chip">EasyOCR</span>
+                    <span class="mini-chip">Leitura de dados</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pcard__media">
+                <svg
+                  class="pcard__svg"
+                  viewBox="0 0 463 454"
+                  fill="none"
+                  aria-label="Diagrama de visão computacional: EasyOCR com consulta de APIs e IA"
+                >
+                  <line x1="42" y1="227" x2="404" y2="227" stroke="rgba(242,227,224,0.14)" stroke-width="0.8" />
+                  <line x1="94" y1="304" x2="362" y2="124" stroke="rgba(242,227,224,0.15)" stroke-width="0.8" />
+
+                  <circle
+                    cx="218"
+                    cy="227"
+                    r="114"
+                    stroke="rgba(242,227,224,0.44)"
+                    stroke-width="0.9"
+                    stroke-dasharray="3.5 3.5"
+                  />
+
+                  <polyline
+                    points="170,331 140,368 118,368"
+                    stroke="rgba(242,227,224,0.42)"
+                    stroke-width="0.8"
+                    stroke-dasharray="3 3"
+                  />
+                  <g transform="translate(28, 359)">
+                    <rect x="0" y="0" width="88" height="17" fill="rgba(16,4,2,0.52)" stroke="rgba(242,227,224,0.75)" stroke-width="0.8" />
+                    <rect x="2" y="2" width="10" height="13" fill="rgba(242,227,224,0.88)" />
+                    <text x="16" y="11.5" font-family="IBM Plex Sans, sans-serif" font-size="8.1" fill="#f2e3e0" letter-spacing="-0.2">Leitura de dados</text>
+                  </g>
+
+                  <!-- Centered OCR frosted cube -->
+                  <g transform="translate(177, 181)">
+                    <polygon points="41,0 80,22.5 41,45 2,22.5" fill="url(#isoTop)" />
+                    <polygon points="2,22.5 41,45 41,90 2,67.5" fill="url(#isoLeft)" />
+                    <polygon points="80,22.5 41,45 41,90 80,67.5" fill="url(#isoRight)" />
+                    <polygon points="41,0 80,22.5 80,67.5 41,90 2,67.5 2,22.5" stroke="rgba(242,227,224,0.94)" stroke-width="0.95" />
+                    <polyline points="2,22.5 41,45 80,22.5" stroke="rgba(242,227,224,0.72)" stroke-width="0.85" />
+                    <line x1="41" y1="45" x2="41" y2="90" stroke="rgba(242,227,224,0.9)" stroke-width="0.95" />
+                    <text class="iso-label" transform="translate(46, 59) skewY(-30)">OCR</text>
+                    <text class="iso-label iso-label--sm" transform="translate(44, 81) skewY(-30)" fill-opacity="0.88">EasyOCR</text>
+                  </g>
+
+                  <!-- Pulse point interacting with AI / External APIs -->
+                  <g class="ai-impact-dot" filter="url(#glowRed)">
+                    <circle cx="312" cy="162" r="11" fill="rgba(255,20,0,0.28)" />
+                    <circle cx="312" cy="162" r="4.5" fill="#ff2400" />
+                  </g>
+
+                  <!-- Glowing red AI cube -->
+                  <g class="ai-cube-group">
+                    <g transform="translate(322, 102)">
+                      <polygon points="28,0 55,15.5 28,31 1,15.5" fill="url(#redTop)" />
+                      <polygon points="1,15.5 28,31 28,62 1,46.5" fill="url(#redLeft)" />
+                      <polygon points="55,15.5 28,31 28,62 55,46.5" fill="url(#redRight)" />
+                      <polygon points="28,0 55,15.5 55,46.5 28,62 1,46.5 1,15.5" stroke="#ff2b08" stroke-width="1" />
+                      <polyline points="1,15.5 28,31 55,15.5" stroke="rgba(255,100,60,0.7)" stroke-width="0.8" />
+                      <line x1="28" y1="31" x2="28" y2="62" stroke="#ff3512" stroke-width="0.9" />
+                      <text class="iso-label" transform="translate(34, 45) skewY(-30)">AI</text>
+                    </g>
+                  </g>
+                </svg>
+              </div>
+            </article>
+
+            <!-- Projeto 03: Gestão de Laboratórios e Ativos -->
+            <article id="pcard-3" class="pcard corners">
+              <span class="corner corner--tl" aria-hidden="true"></span>
+              <span class="corner corner--tr" aria-hidden="true"></span>
+              <span class="corner corner--bl" aria-hidden="true"></span>
+              <span class="corner corner--br" aria-hidden="true"></span>
+
+              <div class="pcard__copy">
+                <div class="pcard__top">
+                  <div class="step-badge">
+                    <span class="step-badge__lead">
+                      <span class="step-badge__dot"></span>
+                      <span class="step-badge__stem"></span>
+                    </span>
+                    <span class="tag tag--num">03</span>
+                  </div>
+                  <h3 class="pcard__title">Gestão de Laboratórios<br />e Ativos</h3>
+                </div>
+                <div class="pcard__desc">
+                  <p>
+                    Sistema desenvolvido para gerenciar salas, equipamentos e ordens de serviço,
+                    centralizando informações e aprimorando o controle de ativos.
+                  </p>
+                  <div class="pcard__stack">
+                    <span class="mini-chip">Vue.js</span>
+                    <span class="mini-chip">Java</span>
+                    <span class="mini-chip">PostgreSQL</span>
+                  </div>
+                  <a
+                    href="https://github.com/lg-devhub"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="cta-link cta-link--sm"
+                    data-scramble
+                  >
+                    <span data-scramble-text>Explorar no GitHub</span>
+                    <svg class="cta-link__arrow" aria-hidden="true"><use href="#icon-arrow-tr" /></svg>
+                  </a>
+                </div>
+              </div>
+
+              <div class="pcard__media">
+                <svg
+                  class="pcard__svg"
+                  viewBox="0 0 463 454"
+                  fill="none"
+                  aria-label="Arquitetura cliente-servidor: Vue.js e Java conectados ao PostgreSQL"
+                >
+                  <line x1="224" y1="68" x2="224" y2="394" stroke="rgba(242,227,224,0.16)" stroke-width="0.8" />
+                  <line x1="56" y1="227" x2="398" y2="227" stroke="rgba(242,227,224,0.16)" stroke-width="0.8" />
+                  <line x1="126" y1="286" x2="310" y2="174" stroke="rgba(242,227,224,0.2)" stroke-width="0.8" stroke-dasharray="3 3" />
+
+                  <g id="client-cube-docked" transform="translate(154, 198)" opacity="0.2">
+                    <polygon
+                      points="40,0 78,22 78,66 40,88 2,66 2,22"
+                      fill="rgba(242,227,224,0.06)"
+                      stroke="rgba(242,227,224,0.45)"
+                      stroke-width="0.8"
+                      stroke-dasharray="3 3"
+                    />
+                    <text class="iso-label iso-label--sm" transform="translate(46, 62) skewY(-30)" fill-opacity="0.55">PGSQL</text>
+                  </g>
+
+                  <!-- Fixed Vue.js / Java cube -->
+                  <g transform="translate(50, 250)">
+                    <polygon points="41,0 80,22.5 41,45 2,22.5" fill="url(#isoTop)" />
+                    <polygon points="2,22.5 41,45 41,90 2,67.5" fill="url(#isoLeft)" />
+                    <polygon points="80,22.5 41,45 41,90 80,67.5" fill="url(#isoRight)" />
+                    <polygon points="41,0 80,22.5 80,67.5 41,90 2,67.5 2,22.5" stroke="rgba(242,227,224,0.92)" stroke-width="0.95" />
+                    <polyline points="2,22.5 41,45 80,22.5" stroke="rgba(242,227,224,0.7)" stroke-width="0.85" />
+                    <line x1="41" y1="45" x2="41" y2="90" stroke="rgba(242,227,224,0.9)" stroke-width="0.95" />
+                    <text class="iso-label" transform="translate(46, 59) skewY(-30)">VUE</text>
+                    <text class="iso-label iso-label--sm" transform="translate(46, 81) skewY(-30)" fill-opacity="0.88">Java API</text>
+                  </g>
+
+                  <!-- Live scroll-separating red PostgreSQL cube -->
+                  <g id="client-cube-live" class="client-cube-live" filter="url(#glowRed)">
+                    <g transform="translate(306, 108)">
+                      <polygon points="41,0 80,22.5 41,45 2,22.5" fill="url(#redTop)" />
+                      <polygon points="2,22.5 41,45 41,90 2,67.5" fill="url(#redLeft)" />
+                      <polygon points="80,22.5 41,45 41,90 80,67.5" fill="url(#redRight)" />
+                      <polygon points="41,0 80,22.5 80,67.5 41,90 2,67.5 2,22.5" stroke="#ff2800" stroke-width="1" />
+                      <polyline points="2,22.5 41,45 80,22.5" stroke="rgba(255,105,65,0.7)" stroke-width="0.8" />
+                      <line x1="41" y1="45" x2="41" y2="90" stroke="#ff320a" stroke-width="0.95" />
+                      <text class="iso-label" transform="translate(46, 60) skewY(-30)">SQL</text>
+                      <text class="iso-label iso-label--sm" transform="translate(44, 81) skewY(-30)">Postgres</text>
+                    </g>
+                  </g>
+                </svg>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================
+           SEÇÃO 3 — CONHECIMENTOS & STACK (#stack)
+           ========================================= -->
+      <section id="stack" class="solutions">
+        <div class="solutions__container">
+          <!-- Framed Left-Aligned Header -->
+          <header class="sol__head corners" data-reveal>
+            <span class="corner corner--tl" aria-hidden="true"></span>
+            <span class="corner corner--tr" aria-hidden="true"></span>
+            <span class="corner corner--bl" aria-hidden="true"></span>
+            <span class="corner corner--br" aria-hidden="true"></span>
+
+            <span class="tag">Conhecimentos &amp; Habilidades</span>
+            <h2 class="sol__title">
+              <span class="title-grad reveal-line">Base sólida em TI.</span>
+              <span class="title-accent reveal-line" data-delay="1">Foco</span><br />
+              <span class="title-accent reveal-line" data-delay="2">em desenvolvimento.</span>
+            </h2>
+          </header>
+
+          <!-- Centerpiece Orbital Hub Diagram (8 Núcleos Técnicos) -->
+          <div class="sol__diagram">
+            <div class="sol__diagram-glow" aria-hidden="true"></div>
+
+            <svg
+              class="sol__hub-svg"
+              viewBox="0 0 1120 688"
+              fill="none"
+              aria-label="Ecossistema técnico de Luiz Gustavo conectado a 8 frentes principais"
+            >
+              <line x1="0" y1="368" x2="1120" y2="368" stroke="rgba(242,227,224,0.08)" stroke-width="1" />
+              <line x1="560" y1="0" x2="560" y2="688" stroke="rgba(255,60,0,0.08)" stroke-width="1" />
+
+              <!-- Outer & Inner Eccentric Fiery Red-Orange Orbital Rings -->
+              <circle cx="560" cy="408" r="326" stroke="rgba(255, 58, 12, 0.56)" stroke-width="1" />
+              <circle cx="560" cy="522" r="218" stroke="rgba(255, 58, 12, 0.46)" stroke-width="1" />
+
+              <!-- 8 Radiating Connector Rays -->
+              <g stroke="rgba(242,227,224,0.34)" stroke-width="0.8">
+                <path id="ray-crm" d="M560,368 L449,144" />
+                <polyline points="448,150 449,144 454,147" />
+                <path id="ray-doc" d="M560,368 L382,248" />
+                <polyline points="384,254 382,248 388,248" />
+                <path id="ray-pm" d="M560,368 L692,182" />
+                <polyline points="686,184 692,182 692,188" />
+                <path id="ray-mail" d="M560,368 L698,278" />
+                <polyline points="692,278 698,278 696,284" />
+                <path id="ray-esig" d="M560,368 L452,462" />
+                <polyline points="458,461 452,462 454,456" />
+                <path id="ray-bill" d="M560,368 L466,584" />
+                <polyline points="471,580 466,584 466,578" />
+                <path id="ray-msg" d="M560,368 L600,548" />
+                <polyline points="596,543 600,548 603,542" />
+                <path id="ray-intake" d="M560,368 L696,488" />
+                <polyline points="690,487 696,488 694,482" />
+              </g>
+
+              <!-- Animated White Pulse Runner Dots -->
+              <g fill="#ffffff" filter="url(#glowWhite)">
+                <circle r="2.2">
+                  <animateMotion dur="2.9s" repeatCount="indefinite" begin="0s">
+                    <mpath href="#ray-pm" />
+                  </animateMotion>
+                </circle>
+                <circle r="2">
+                  <animateMotion dur="3.4s" repeatCount="indefinite" begin="0.7s" keyPoints="1;0" keyTimes="0;1" calcMode="linear">
+                    <mpath href="#ray-crm" />
+                  </animateMotion>
+                </circle>
+                <circle r="2.1">
+                  <animateMotion dur="3.1s" repeatCount="indefinite" begin="1.3s">
+                    <mpath href="#ray-doc" />
+                  </animateMotion>
+                </circle>
+                <circle r="2">
+                  <animateMotion dur="2.7s" repeatCount="indefinite" begin="0.3s" keyPoints="1;0" keyTimes="0;1" calcMode="linear">
+                    <mpath href="#ray-mail" />
+                  </animateMotion>
+                </circle>
+                <circle r="2">
+                  <animateMotion dur="3.2s" repeatCount="indefinite" begin="1.8s">
+                    <mpath href="#ray-esig" />
+                  </animateMotion>
+                </circle>
+                <circle r="2.2">
+                  <animateMotion dur="3.5s" repeatCount="indefinite" begin="0.5s" keyPoints="1;0" keyTimes="0;1" calcMode="linear">
+                    <mpath href="#ray-bill" />
+                  </animateMotion>
+                </circle>
+                <circle r="2.1">
+                  <animateMotion dur="2.6s" repeatCount="indefinite" begin="1.1s">
+                    <mpath href="#ray-msg" />
+                  </animateMotion>
+                </circle>
+                <circle r="2.1">
+                  <animateMotion dur="3.0s" repeatCount="indefinite" begin="2.1s">
+                    <mpath href="#ray-intake" />
+                  </animateMotion>
+                </circle>
+              </g>
+
+              <!-- Central Glowing Fiery-Red Isometric Hub Cube (LG) -->
+              <g transform="translate(524, 328)" filter="url(#glowRed)">
+                <circle cx="36" cy="40" r="46" fill="rgba(255,44,0,0.18)" />
+                <g stroke="rgba(255,74,24,0.45)" stroke-width="0.8">
+                  <line x1="36" y1="0" x2="36" y2="40" />
+                  <line x1="36" y1="40" x2="1" y2="60" />
+                  <line x1="36" y1="40" x2="71" y2="60" />
+                </g>
+                <polygon points="36,0 71,20 36,40 1,20" fill="rgba(255,58,12,0.28)" />
+                <polygon points="1,20 36,40 36,80 1,60" fill="rgba(190,26,0,0.22)" />
+                <polygon points="71,20 36,40 36,80 71,60" fill="rgba(140,18,0,0.28)" />
+                <polygon points="36,0 71,20 71,60 36,80 1,60 1,20" stroke="#ff3b0e" stroke-width="1.1" />
+                <polyline points="1,20 36,40 71,20" stroke="rgba(255,112,72,0.8)" stroke-width="0.9" />
+                <line x1="36" y1="40" x2="36" y2="80" stroke="#ff491c" stroke-width="1" />
+                <text
+                  class="iso-label"
+                  transform="translate(42, 68) skewY(-30)"
+                  font-size="11.5"
+                  fill="#ff9b7a"
+                  letter-spacing="-0.05em"
+                >
+                  LG
+                </text>
+              </g>
+            </svg>
+
+            <!-- 8 Núcleos Técnicos -->
+            <span class="hub-tag hub-tag--crm">Python &amp; Flask</span>
+            <span class="hub-tag hub-tag--multi hub-tag--doc">Java &amp;<br />Vue.js</span>
+            <span class="hub-tag hub-tag--multi hub-tag--pm">Go, Node.js<br />&amp; TypeScript</span>
+            <span class="hub-tag hub-tag--mail">AWS &amp; Docker</span>
+            <span class="hub-tag hub-tag--esig">APIs REST</span>
+            <span class="hub-tag hub-tag--bill">PostgreSQL &amp; NoSQL</span>
+            <span class="hub-tag hub-tag--msg">IA, ML &amp; EasyOCR</span>
+            <span class="hub-tag hub-tag--multi hub-tag--intake">Suporte TI<br />&amp; CFTV</span>
+          </div>
+
+          <!-- 5-Row Interactive Skills Inventory (Pleno + Júnior completos) -->
+          <div class="sol__rows">
+            <!-- Row 01 -->
+            <div class="srow corners is-active">
+              <div class="srow__glow" aria-hidden="true"></div>
+              <span class="corner corner--tl" aria-hidden="true"></span>
+              <span class="corner corner--tr" aria-hidden="true"></span>
+              <span class="corner corner--bl" aria-hidden="true"></span>
+              <span class="corner corner--br" aria-hidden="true"></span>
+
+              <div class="srow__col-num">
+                <div class="step-badge">
+                  <span class="step-badge__lead">
+                    <span class="step-badge__dot"></span>
+                    <span class="step-badge__stem"></span>
+                  </span>
+                  <span class="tag tag--num">01</span>
+                </div>
+                <span class="level-badge level-badge--pleno">Pleno</span>
+              </div>
+              <div class="srow__col-body">
+                <h3 class="srow__title">Suporte &amp; Operações de TI</h3>
+                <div class="srow__details">
+                  <p class="srow__text">
+                    Competências com experiência prática e autonomia em ambientes técnicos e
+                    suporte a equipamentos.
+                  </p>
+                  <div class="skill-chips">
+                    <span class="skill-chip skill-chip--strong">Suporte técnico</span>
+                    <span class="skill-chip skill-chip--strong">Manutenção de hardware</span>
+                    <span class="skill-chip skill-chip--strong">Manutenção de software</span>
+                    <span class="skill-chip skill-chip--strong">Configuração de equipamentos</span>
+                    <span class="skill-chip skill-chip--strong">Tecnologia da Informação (TI)</span>
+                  </div>
+                  <button type="button" class="cta-link cta-link--sm srow__cta srow__cta-mobile" data-open-modal>
+                    <span>Falar comigo</span>
+                    <svg class="cta-link__arrow" aria-hidden="true"><use href="#icon-arrow-tr" /></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="srow__col-side">
+                <svg class="srow__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+                </svg>
+                <button type="button" class="cta-link cta-link--sm srow__cta" data-open-modal data-scramble>
+                  <span data-scramble-text>Falar comigo</span>
+                  <svg class="cta-link__arrow" aria-hidden="true"><use href="#icon-arrow-tr" /></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Row 02 -->
+            <div class="srow corners">
+              <div class="srow__glow" aria-hidden="true"></div>
+              <span class="corner corner--tl" aria-hidden="true"></span>
+              <span class="corner corner--tr" aria-hidden="true"></span>
+              <span class="corner corner--bl" aria-hidden="true"></span>
+              <span class="corner corner--br" aria-hidden="true"></span>
+
+              <div class="srow__col-num">
+                <div class="step-badge">
+                  <span class="step-badge__lead">
+                    <span class="step-badge__dot"></span>
+                    <span class="step-badge__stem"></span>
+                  </span>
+                  <span class="tag tag--num">02</span>
+                </div>
+                <span class="level-badge level-badge--pleno">Pleno / Jr</span>
+              </div>
+              <div class="srow__col-body">
+                <h3 class="srow__title">Gestão, Ativos &amp; Infra</h3>
+                <div class="srow__details">
+                  <p class="srow__text">
+                    Organização documental e controle de materiais com autonomia, além de apoio a
+                    CFTV, ordens de serviço e rotinas internas.
+                  </p>
+                  <div class="skill-chips">
+                    <span class="skill-chip skill-chip--strong">Controle de materiais</span>
+                    <span class="skill-chip skill-chip--strong">Gestão documental</span>
+                    <span class="skill-chip">CFTV</span>
+                    <span class="skill-chip">Gestão de ativos</span>
+                    <span class="skill-chip">Ordens de serviço</span>
+                    <span class="skill-chip">Rotinas administrativas</span>
+                    <span class="skill-chip">Atendimento interno</span>
+                  </div>
+                  <button type="button" class="cta-link cta-link--sm srow__cta srow__cta-mobile" data-open-modal>
+                    <span>Falar comigo</span>
+                    <svg class="cta-link__arrow" aria-hidden="true"><use href="#icon-arrow-tr" /></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="srow__col-side">
+                <svg class="srow__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="6" cy="6" r="2.2" />
+                  <circle cx="18" cy="6" r="2.2" />
+                  <circle cx="6" cy="18" r="2.2" />
+                  <rect x="13" y="13" width="6" height="6" rx="1" />
+                  <path d="M7.8 7.8L13 13M16.8 8L15.6 13M8.2 17.5L13 16.5" />
+                </svg>
+                <button type="button" class="cta-link cta-link--sm srow__cta" data-open-modal data-scramble>
+                  <span data-scramble-text>Falar comigo</span>
+                  <svg class="cta-link__arrow" aria-hidden="true"><use href="#icon-arrow-tr" /></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Row 03 -->
+            <div class="srow corners">
+              <div class="srow__glow" aria-hidden="true"></div>
+              <span class="corner corner--tl" aria-hidden="true"></span>
+              <span class="corner corner--tr" aria-hidden="true"></span>
+              <span class="corner corner--bl" aria-hidden="true"></span>
+              <span class="corner corner--br" aria-hidden="true"></span>
+
+              <div class="srow__col-num">
+                <div class="step-badge">
+                  <span class="step-badge__lead">
+                    <span class="step-badge__dot"></span>
+                    <span class="step-badge__stem"></span>
+                  </span>
+                  <span class="tag tag--num">03</span>
+                </div>
+                <span class="level-badge">Júnior</span>
+              </div>
+              <div class="srow__col-body">
+                <h3 class="srow__title">Desenvolvimento &amp; APIs</h3>
+                <div class="srow__details">
+                  <p class="srow__text">
+                    Linguagens, frameworks e arquitetura para construção de sistemas web e
+                    integração de serviços.
+                  </p>
+                  <div class="skill-chips">
+                    <span class="skill-chip">Python</span>
+                    <span class="skill-chip">Flask</span>
+                    <span class="skill-chip">Java</span>
+                    <span class="skill-chip">Go</span>
+                    <span class="skill-chip">Node.js</span>
+                    <span class="skill-chip">TypeScript</span>
+                    <span class="skill-chip">Vue.js</span>
+                    <span class="skill-chip">APIs REST</span>
+                    <span class="skill-chip">Integração de APIs</span>
+                  </div>
+                  <button type="button" class="cta-link cta-link--sm srow__cta srow__cta-mobile" data-open-modal>
+                    <span>Falar comigo</span>
+                    <svg class="cta-link__arrow" aria-hidden="true"><use href="#icon-arrow-tr" /></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="srow__col-side">
+                <svg class="srow__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 5h16v11H9l-5 4V5z" />
+                  <path d="M9 10.5h6M12.5 8l2.5 2.5-2.5 2.5" />
+                </svg>
+                <button type="button" class="cta-link cta-link--sm srow__cta" data-open-modal data-scramble>
+                  <span data-scramble-text>Falar comigo</span>
+                  <svg class="cta-link__arrow" aria-hidden="true"><use href="#icon-arrow-tr" /></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Row 04 -->
+            <div class="srow corners">
+              <div class="srow__glow" aria-hidden="true"></div>
+              <span class="corner corner--tl" aria-hidden="true"></span>
+              <span class="corner corner--tr" aria-hidden="true"></span>
+              <span class="corner corner--bl" aria-hidden="true"></span>
+              <span class="corner corner--br" aria-hidden="true"></span>
+
+              <div class="srow__col-num">
+                <div class="step-badge">
+                  <span class="step-badge__lead">
+                    <span class="step-badge__dot"></span>
+                    <span class="step-badge__stem"></span>
+                  </span>
+                  <span class="tag tag--num">04</span>
+                </div>
+                <span class="level-badge">Júnior</span>
+              </div>
+              <div class="srow__col-body">
+                <h3 class="srow__title">Dados, IA &amp; Visão Computacional</h3>
+                <div class="srow__details">
+                  <p class="srow__text">
+                    Bancos relacionais e NoSQL, processamento de dados e extração automatizada de
+                    textos por OCR.
+                  </p>
+                  <div class="skill-chips">
+                    <span class="skill-chip">PostgreSQL</span>
+                    <span class="skill-chip">Bancos de dados relacionais</span>
+                    <span class="skill-chip">Bancos de dados NoSQL</span>
+                    <span class="skill-chip">Inteligência Artificial</span>
+                    <span class="skill-chip">Machine Learning</span>
+                    <span class="skill-chip">Visão computacional</span>
+                    <span class="skill-chip">OCR</span>
+                    <span class="skill-chip">EasyOCR</span>
+                    <span class="skill-chip">Leitura e processamento de dados</span>
+                    <span class="skill-chip">R</span>
+                  </div>
+                  <button type="button" class="cta-link cta-link--sm srow__cta srow__cta-mobile" data-open-modal>
+                    <span>Falar comigo</span>
+                    <svg class="cta-link__arrow" aria-hidden="true"><use href="#icon-arrow-tr" /></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="srow__col-side">
+                <svg class="srow__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 2.8L4.5 6v5.7c0 4.6 3.2 8.7 7.5 9.8 4.3-1.1 7.5-5.2 7.5-9.8V6L12 2.8z" />
+                  <path d="M12 8.2v6.6M8.7 11.5h6.6" />
+                </svg>
+                <button type="button" class="cta-link cta-link--sm srow__cta" data-open-modal data-scramble>
+                  <span data-scramble-text>Falar comigo</span>
+                  <svg class="cta-link__arrow" aria-hidden="true"><use href="#icon-arrow-tr" /></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Row 05 -->
+            <div class="srow corners">
+              <div class="srow__glow" aria-hidden="true"></div>
+              <span class="corner corner--tl" aria-hidden="true"></span>
+              <span class="corner corner--tr" aria-hidden="true"></span>
+              <span class="corner corner--bl" aria-hidden="true"></span>
+              <span class="corner corner--br" aria-hidden="true"></span>
+
+              <div class="srow__col-num">
+                <div class="step-badge">
+                  <span class="step-badge__lead">
+                    <span class="step-badge__dot"></span>
+                    <span class="step-badge__stem"></span>
+                  </span>
+                  <span class="tag tag--num">05</span>
+                </div>
+                <span class="level-badge">Júnior</span>
+              </div>
+              <div class="srow__col-body">
+                <h3 class="srow__title">Cloud, Containers &amp; Idioma</h3>
+                <div class="srow__details">
+                  <p class="srow__text">
+                    Fundamentos de computação em nuvem, conteinerização e leitura técnica de
+                    documentações em inglês.
+                  </p>
+                  <div class="skill-chips">
+                    <span class="skill-chip">AWS</span>
+                    <span class="skill-chip">Docker</span>
+                    <span class="skill-chip">Inglês técnico (leitura &amp; conversação em dev.)</span>
+                  </div>
+                  <button type="button" class="cta-link cta-link--sm srow__cta srow__cta-mobile" data-open-modal>
+                    <span>Falar comigo</span>
+                    <svg class="cta-link__arrow" aria-hidden="true"><use href="#icon-arrow-tr" /></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="srow__col-side">
+                <svg class="srow__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 12a8 8 0 1 1-2.3-5.6L20 8.5" />
+                  <path d="M20 4v4.5h-4.5" />
+                  <path d="M12.6 8.2L9.8 12h4.4l-2.8 3.8" />
+                </svg>
+                <button type="button" class="cta-link cta-link--sm srow__cta" data-open-modal data-scramble>
+                  <span data-scramble-text>Falar comigo</span>
+                  <svg class="cta-link__arrow" aria-hidden="true"><use href="#icon-arrow-tr" /></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================
+           SEÇÃO 4 — FORMAÇÃO, CERTIFICAÇÕES & TRAJETÓRIA (#trajetoria)
+           ========================================= -->
+      <section id="trajetoria" class="results">
+        <!-- Parte A: Formação Acadêmica, Certificações & Idioma (4 cards glass) -->
+        <div class="results__container">
+          <header class="ben__head corners" data-reveal>
+            <span class="corner corner--tl" aria-hidden="true"></span>
+            <span class="corner corner--tr" aria-hidden="true"></span>
+            <span class="corner corner--bl" aria-hidden="true"></span>
+            <span class="corner corner--br" aria-hidden="true"></span>
+
+            <h2 class="ben__title">
+              <span class="title-grad reveal-line">Formação e</span><br />
+              <span class="title-accent reveal-line" data-delay="1">certificações</span>
+            </h2>
+
+            <div class="ben__bottom">
+              <p class="ben__intro">
+                SENAI Félix Guisard, certificações em cloud e back-end e inglês técnico.
+              </p>
+              <a
+                href="https://www.linkedin.com/in/luiz-gustavo-de-oliveira-abab43259"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="cta-link cta-link--sm"
+                data-scramble
+              >
+                <span data-scramble-text>Ver LinkedIn</span>
+                <svg class="cta-link__arrow" aria-hidden="true"><use href="#icon-arrow-tr" /></svg>
+              </a>
+            </div>
+          </header>
+
+          <div class="ben__grid-wrap">
+            <div class="ben__cards">
+              <article class="bcard">
+                <div class="bcard__top">
+                  <div>
+                    <span class="bcard__meta">2026 – 2027 · Cursando</span>
+                    <h3 class="bcard__title">Tecnólogo em Análise e Desenv. de Sistemas</h3>
+                  </div>
+                  <svg class="bcard__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2 10l10-5 10 5-10 5-10-5z" />
+                    <path d="M6 12v5c0 1.6 2.7 3 6 3s6-1.4 6-3v-5" />
+                  </svg>
+                </div>
+                <p class="bcard__text">
+                  SENAI Félix Guisard. Conclusão prevista para 2027.
+                </p>
+              </article>
+
+              <article class="bcard">
+                <div class="bcard__top">
+                  <div>
+                    <span class="bcard__meta">2021 – 2022 · Concluído</span>
+                    <h3 class="bcard__title">Técnico em Desenvolvimento de Sistemas</h3>
+                  </div>
+                  <svg class="bcard__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="4" y="5" width="9" height="7" rx="1.5" />
+                    <rect x="11" y="12" width="9" height="7" rx="1.5" />
+                    <path d="M7.5 8.5h2M14.5 15.5h2" />
+                  </svg>
+                </div>
+                <p class="bcard__text">
+                  SENAI Félix Guisard. Formação técnica concluída.
+                </p>
+              </article>
+
+              <article class="bcard">
+                <div class="bcard__top">
+                  <div>
+                    <span class="bcard__meta">3 Certificados</span>
+                    <h3 class="bcard__title">Treinamentos e Certificações</h3>
+                  </div>
+                  <svg class="bcard__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="8.5" />
+                    <path d="M8.5 12.2l2.3 2.3 4.8-5" />
+                  </svg>
+                </div>
+                <ul class="bcard__list">
+                  <li>AWS Academy Graduate – Cloud Foundations</li>
+                  <li>Formação GO Developer</li>
+                  <li>Jornada para o Futuro – Node.js</li>
+                </ul>
+              </article>
+
+              <article class="bcard">
+                <div class="bcard__top">
+                  <div>
+                    <span class="bcard__meta">Idioma</span>
+                    <h3 class="bcard__title">Inglês</h3>
+                  </div>
+                  <svg class="bcard__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="8.5" />
+                    <path d="M3.8 12h16.4M12 3.5c2.4 2.4 3.6 5.2 3.6 8.5s-1.2 6.1-3.6 8.5c-2.4-2.4-3.6-5.2-3.6-8.5s1.2-6.1 3.6-8.5z" />
+                  </svg>
+                </div>
+                <p class="bcard__text">
+                  Boa leitura de documentações técnicas e conversação em desenvolvimento.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <!-- Parte B: Timeline Pinned (Experiência no Exército Brasileiro & Evolução) -->
+        <div id="proc-track" class="proc">
+          <div class="proc__pin">
+            <div class="proc__rails" aria-hidden="true"></div>
+            <div class="proc__glow" aria-hidden="true"></div>
+
+            <h2 id="proc-intro-title" class="proc__intro-title title-grad">
+              Da base técnica<br />à prática em TI
+            </h2>
+
+            <p id="proc-label" class="proc__label" aria-hidden="true">
+              Experiência &amp;<br />trajetória profissional
+            </p>
+
+            <div class="proc__steps" aria-live="polite">
+              <div class="pstep" data-step="0">
+                <div class="pstep__num">01</div>
+                <div class="pin-badge">
+                  <span class="pin-badge__dot"></span>
+                  <span class="pin-badge__stem"></span>
+                  <span class="tag">2021–2022 · SENAI</span>
+                </div>
+                <p class="pstep__text">
+                  Conclusão do curso Técnico em Desenvolvimento de Sistemas no SENAI Félix Guisard,
+                  construindo a base em programação e sistemas.
+                </p>
+              </div>
+
+              <div class="pstep" data-step="1">
+                <div class="pstep__num">02</div>
+                <div class="pin-badge">
+                  <span class="pin-badge__dot"></span>
+                  <span class="pin-badge__stem"></span>
+                  <span class="tag">Exército · Hardware &amp; CFTV</span>
+                </div>
+                <p class="pstep__text">
+                  Manutenção e configuração de hardware, software e equipamentos, além de apoio à
+                  operação e manutenção de sistemas de câmeras de segurança (CFTV).
+                </p>
+              </div>
+
+              <div class="pstep" data-step="2">
+                <div class="pstep__num">03</div>
+                <div class="pin-badge">
+                  <span class="pin-badge__dot"></span>
+                  <span class="pin-badge__stem"></span>
+                  <span class="tag">Exército · Suporte Interno</span>
+                </div>
+                <p class="pstep__text">
+                  Atendimento interno e suporte a usuários em demandas técnicas e operacionais no
+                  dia a dia do Exército Brasileiro.
+                </p>
+              </div>
+
+              <div class="pstep" data-step="3">
+                <div class="pstep__num">04</div>
+                <div class="pin-badge">
+                  <span class="pin-badge__dot"></span>
+                  <span class="pin-badge__stem"></span>
+                  <span class="tag">Exército · Gestão &amp; Dados</span>
+                </div>
+                <p class="pstep__text">
+                  Organização e arquivamento de documentos e dados, controle de materiais e
+                  equipamentos e apoio às rotinas administrativas da unidade.
+                </p>
+              </div>
+
+              <div class="pstep" data-step="4">
+                <div class="pstep__num">05</div>
+                <div class="pin-badge">
+                  <span class="pin-badge__dot"></span>
+                  <span class="pin-badge__stem"></span>
+                  <span class="tag">2026–2027 · ADS SENAI</span>
+                </div>
+                <p class="pstep__text">
+                  Cursando Tecnólogo em Análise e Desenvolvimento de Sistemas (conclusão prevista
+                  para 2027), aberto a estágio em tecnologia.
+                </p>
+              </div>
+            </div>
+
+            <!-- Abas rápidas de navegação -->
+            <div id="proc-dots" class="proc__dots" role="tablist" aria-label="Etapas da trajetória">
+              <button type="button" class="proc__dot-btn" role="tab" aria-label="Etapa 1">01</button>
+              <button type="button" class="proc__dot-btn" role="tab" aria-label="Etapa 2">02</button>
+              <button type="button" class="proc__dot-btn" role="tab" aria-label="Etapa 3">03</button>
+              <button type="button" class="proc__dot-btn" role="tab" aria-label="Etapa 4">04</button>
+              <button type="button" class="proc__dot-btn" role="tab" aria-label="Etapa 5">05</button>
+            </div>
+
+            <!-- Régua Horizontal com Traços Verticais -->
+            <div id="ptl-wrap" class="ptl" aria-hidden="true">
+              <canvas id="ptl-canvas" class="ptl__canvas"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================
+           SEÇÃO 5 — PERFIL PROFISSIONAL (#sobre)
+           ========================================= -->
+      <section id="sobre" class="build">
+        <div class="build__container">
+          <header class="build__head corners" data-reveal>
+            <span class="corner corner--bl" aria-hidden="true"></span>
+            <span class="corner corner--br" aria-hidden="true"></span>
+            <h2 class="build__title">
+              <span class="title-grad reveal-line">Objetivo,</span><br />
+              <span class="title-accent reveal-line" data-delay="1">resumo e perfil</span>
+            </h2>
+          </header>
+
+          <div class="build__main">
+            <!-- Acordeão Interativo -->
+            <div class="bacc">
+              <div class="bacc__item is-open">
+                <button type="button" class="bacc__btn" aria-expanded="true">
+                  Objetivo profissional
+                </button>
+                <div class="bacc__body">
+                  <div class="bacc__body-inner">
+                    <p class="bacc__text">
+                      Busco uma oportunidade de estágio em tecnologia, com foco em desenvolvimento
+                      de software, arquitetura de sistemas e operações de TI. Tenho interesse em
+                      estruturar soluções, aprimorar processos e criar ferramentas que atendam a
+                      necessidades reais.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bacc__item">
+                <button type="button" class="bacc__btn" aria-expanded="false">
+                  Resumo profissional
+                </button>
+                <div class="bacc__body">
+                  <div class="bacc__body-inner">
+                    <p class="bacc__text">
+                      Técnico em Desenvolvimento de Sistemas pelo SENAI e estudante de Análise e
+                      Desenvolvimento de Sistemas. Possuo experiência no Exército Brasileiro em
+                      atividades de suporte técnico e rotinas administrativas, incluindo manutenção
+                      de hardware e software, atendimento a usuários, apoio a CFTV, organização
+                      documental e controle de materiais.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bacc__item">
+                <button type="button" class="bacc__btn" aria-expanded="false">
+                  Exército Brasileiro
+                </button>
+                <div class="bacc__body">
+                  <div class="bacc__body-inner">
+                    <ul class="bacc__list">
+                      <li>Manutenção e configuração de hardware, software e equipamentos</li>
+                      <li>Apoio à operação e manutenção de sistemas de CFTV</li>
+                      <li>Atendimento interno e suporte a usuários</li>
+                      <li>Organização e arquivamento de documentos e dados</li>
+                      <li>Controle de materiais, equipamentos e rotinas administrativas</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bacc__item">
+                <button type="button" class="bacc__btn" aria-expanded="false">
+                  Localização &amp; contato
+                </button>
+                <div class="bacc__body">
+                  <div class="bacc__body-inner">
+                    <p class="bacc__text">
+                      Taubaté – SP, Brasil.<br />
+                      Telefone / WhatsApp: +55 (12) 98844-7320<br />
+                      E-mail: ogusta321@gmail.com<br />
+                      GitHub: github.com/lg-devhub
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Palco Interativo do Cubo Duplo 3D -->
+            <div id="bill-stage" class="bill" data-state="0">
+              <svg class="bill__svg" viewBox="0 0 573 489" fill="none" aria-label="Diagrama geométrico interativo do perfil">
+                <line x1="286.5" y1="90" x2="286.5" y2="399" stroke="rgba(242,227,224,0.12)" stroke-width="0.8" />
+                <line x1="88" y1="244.5" x2="485" y2="244.5" stroke="rgba(242,227,224,0.12)" stroke-width="0.8" />
+
+                <circle
+                  class="bill__orbit-ring"
+                  cx="286.5"
+                  cy="244.5"
+                  r="112"
+                  stroke="#ff3d14"
+                  stroke-opacity="0.68"
+                  stroke-width="0.9"
+                />
+
+                <!-- FX 0: Objetivo profissional -->
+                <g class="bill__fx is-active" data-fx="0">
+                  <circle
+                    cx="286.5"
+                    cy="244.5"
+                    r="150"
+                    stroke="rgba(242,227,224,0.18)"
+                    stroke-width="0.8"
+                    stroke-dasharray="3 5"
+                  />
+                  <line x1="286.5" y1="86" x2="286.5" y2="104" stroke="rgba(242,227,224,0.65)" stroke-width="1" />
+                  <line x1="286.5" y1="385" x2="286.5" y2="403" stroke="rgba(242,227,224,0.65)" stroke-width="1" />
+                  <line x1="128" y1="244.5" x2="146" y2="244.5" stroke="rgba(242,227,224,0.65)" stroke-width="1" />
+                  <line x1="427" y1="244.5" x2="445" y2="244.5" stroke="rgba(242,227,224,0.65)" stroke-width="1" />
+                  <circle cx="286.5" cy="126" r="2.6" fill="#f2e3e0" filter="url(#glowWhite)" />
+                  <circle cx="405" cy="244.5" r="2.6" fill="#f2e3e0" filter="url(#glowWhite)" />
+                  <circle cx="286.5" cy="363" r="2.6" fill="#f2e3e0" filter="url(#glowWhite)" />
+                  <circle cx="168" cy="244.5" r="2.6" fill="#f2e3e0" filter="url(#glowWhite)" />
+                  <g transform="translate(248, 62)" opacity="0.34">
+                    <rect x="0" y="0" width="77" height="16" stroke="#f2e3e0" stroke-width="0.7" />
+                    <text x="10" y="11" font-family="Inter, sans-serif" font-size="9.2" fill="#f2e3e0">Estágio em TI</text>
+                  </g>
+                </g>
+
+                <!-- FX 1: Resumo profissional -->
+                <g class="bill__fx" data-fx="1">
+                  <g stroke="rgba(242,227,224,0.22)" stroke-width="0.8">
+                    <line x1="286.5" y1="244.5" x2="164" y2="174" />
+                    <line x1="286.5" y1="244.5" x2="409" y2="174" />
+                    <line x1="286.5" y1="244.5" x2="164" y2="315" />
+                    <line x1="286.5" y1="244.5" x2="409" y2="315" />
+                  </g>
+                  <circle cx="164" cy="174" r="3" fill="#f2e3e0" filter="url(#glowWhite)" />
+                  <circle cx="409" cy="174" r="3" fill="#f2e3e0" filter="url(#glowWhite)" />
+                  <circle cx="164" cy="315" r="3" fill="#f2e3e0" filter="url(#glowWhite)" />
+                  <circle cx="409" cy="315" r="3" fill="#f2e3e0" filter="url(#glowWhite)" />
+                  <g transform="translate(104, 166)" opacity="0.3">
+                    <rect x="0" y="0" width="46" height="16" stroke="#f2e3e0" stroke-width="0.7" />
+                    <text x="8" y="11" font-family="Inter, sans-serif" font-size="9.2" fill="#f2e3e0">SENAI</text>
+                  </g>
+                  <g transform="translate(420, 309)" opacity="0.3">
+                    <rect x="0" y="0" width="60" height="16" stroke="#f2e3e0" stroke-width="0.7" />
+                    <text x="8" y="11" font-family="Inter, sans-serif" font-size="9.2" fill="#f2e3e0">Suporte TI</text>
+                  </g>
+                </g>
+
+                <!-- FX 2: Exército Brasileiro -->
+                <g class="bill__fx" data-fx="2">
+                  <path id="conv-line" d="M68,244.5 L358,244.5" stroke="rgba(242,227,224,0.22)" stroke-width="0.8" />
+                  <circle cx="104" cy="244.5" r="2" fill="rgba(242,227,224,0.72)" />
+                  <circle cx="152" cy="244.5" r="2" fill="rgba(242,227,224,0.82)" />
+                  <circle cx="200" cy="244.5" r="2" fill="rgba(242,227,224,0.92)" />
+                  <circle cx="244" cy="244.5" r="1.8" fill="#ffffff" />
+                  <circle r="2.3" fill="#ffffff" filter="url(#glowWhite)">
+                    <animateMotion dur="2.6s" repeatCount="indefinite">
+                      <mpath href="#conv-line" />
+                    </animateMotion>
+                  </circle>
+                  <circle cx="358" cy="244.5" r="3.4" fill="#ff2a00" filter="url(#glowRed)" />
+                  <polyline points="520,238 527,244.5 520,251" stroke="rgba(242,227,224,0.48)" stroke-width="1" />
+                </g>
+
+                <!-- FX 3: Localização & contato -->
+                <g class="bill__fx" data-fx="3">
+                  <circle cx="228" cy="196" r="2.3" fill="#ffffff" filter="url(#glowWhite)" />
+                  <circle cx="345" cy="196" r="2.3" fill="#ffffff" filter="url(#glowWhite)" />
+                  <circle cx="122" cy="306" r="2.3" fill="#ffffff" filter="url(#glowWhite)" />
+                  <circle cx="451" cy="306" r="2.3" fill="#ffffff" filter="url(#glowWhite)" />
+                  <g transform="translate(242, 372)" opacity="0.36">
+                    <rect x="0" y="0" width="89" height="16" stroke="#f2e3e0" stroke-width="0.7" />
+                    <text x="9" y="11" font-family="IBM Plex Sans, sans-serif" font-size="9" fill="#f2e3e0">Taubaté · SP, BR</text>
+                  </g>
+                </g>
+
+                <!-- Central Outer Frosted Isometric Wireframe Cube -->
+                <g class="bill__cube-outer" transform="translate(242.5, 194.5)">
+                  <polygon points="44,0 87,25 44,50 1,25" fill="url(#isoTop)" />
+                  <polygon points="1,25 44,50 44,100 1,75" fill="url(#isoLeft)" />
+                  <polygon points="87,25 44,50 44,100 87,75" fill="url(#isoRight)" />
+                  <polygon points="44,0 87,25 87,75 44,100 1,75 1,25" stroke="rgba(242,227,224,0.9)" stroke-width="1" />
+                  <polyline points="1,25 44,50 87,25" stroke="rgba(242,227,224,0.68)" stroke-width="0.85" />
+                  <line x1="44" y1="50" x2="44" y2="100" stroke="rgba(242,227,224,0.88)" stroke-width="0.95" />
+                </g>
+
+                <!-- Nested Solid Glowing Inner Isometric Core Cube -->
+                <g class="bill__cube-inner">
+                  <g transform="translate(267.5, 223)">
+                    <polygon points="19,0 38,11 19,22 0,11" fill="rgba(255,244,240,0.86)" />
+                    <polygon points="0,11 19,22 19,44 0,33" fill="rgba(242,227,224,0.44)" />
+                    <polygon points="38,11 19,22 19,44 38,33" fill="rgba(200,170,164,0.34)" />
+                    <polygon points="19,0 38,11 38,33 19,44 0,33 0,11" stroke="rgba(255,248,246,0.95)" stroke-width="0.85" />
+                    <polyline points="0,11 19,22 38,11" stroke="#ffffff" stroke-width="0.7" />
+                    <line x1="19" y1="22" x2="19" y2="44" stroke="rgba(255,248,246,0.9)" stroke-width="0.8" />
+                  </g>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================
+           SEÇÃO 6 — CONTATO CTA & FOOTER (#contato)
+           ========================================= -->
+      <section id="contato" class="cta">
+        <!-- Vídeo Wallpaper Animado do Minecraft (com fade de entrada, blur->focus e paralaxe) -->
+        <div class="cta__media" aria-hidden="true">
+          <video
+            id="cta-video"
+            class="cta__video"
+            data-default-src="/assets/1207.mp4"
+            muted
+            loop
+            playsinline
+            preload="metadata"
+          ></video>
+          <div class="cta__tint"></div>
+          <div class="cta__vignette"></div>
+        </div>
+
+        <div class="cta__container">
+          <div class="cta__hero" data-reveal>
+            <div class="cta__axis-h" aria-hidden="true"></div>
+
+            <svg class="cta__bg-svg" viewBox="0 0 1164 680" fill="none" aria-hidden="true">
+              <line x1="582" y1="0" x2="582" y2="680" stroke="rgba(242,227,224,0.09)" stroke-width="1" />
+              <g stroke="rgba(242,227,224,0.16)" stroke-width="0.8">
+                <line x1="582" y1="294" x2="294" y2="44" />
+                <polyline points="301,44 294,44 295,50" />
+                <line x1="582" y1="294" x2="486" y2="112" />
+                <line x1="582" y1="294" x2="742" y2="26" />
+                <line x1="582" y1="294" x2="836" y2="110" />
+                <polyline points="829,110 836,110 834,116" />
+                <line x1="582" y1="294" x2="328" y2="442" />
+                <polyline points="335,442 328,442 330,436" />
+                <line x1="582" y1="294" x2="348" y2="578" />
+                <polyline points="354,576 348,578 348,571" />
+                <line x1="582" y1="294" x2="942" y2="486" />
+                <polyline points="935,487 942,486 939,480" />
+              </g>
+            </svg>
+
+            <h2 class="cta__title">
+              <span class="title-grad reveal-line">Pronto para somar</span><br />
+              <span class="title-grad reveal-line" data-delay="1">no seu time</span><br />
+              <span class="title-grad reveal-line" data-delay="2">de tecnologia</span>
+            </h2>
+
+            <div class="cta__action">
+              <button type="button" class="cta-link cta-link--lg" data-open-modal data-scramble>
+                <span data-scramble-text>Entrar em contato</span>
+                <svg class="cta-link__arrow" aria-hidden="true"><use href="#icon-arrow-tr" /></svg>
+              </button>
+              <p class="cta__meta">Taubaté – SP, Brasil &nbsp;·&nbsp; +55 (12) 98844-7320</p>
+            </div>
+          </div>
+
+          <!-- Footer -->
+          <footer class="foot">
+            <div class="foot__main">
+              <div class="foot__brand">
+                <a href="#home" class="logo" aria-label="Luiz Gustavo — Início">
+                  <svg class="logo__mark"><use href="#brand-mark" /></svg>
+                  <span class="logo__wordmark">Luiz Gustavo</span>
+                </a>
+                <p class="foot__text">
+                  Suporte em TI e estudante de Análise e Desenvolvimento de Sistemas pelo SENAI
+                  Félix Guisard. Disponível para estágio em tecnologia.
+                </p>
+                <button type="button" class="cta-link cta-link--sm" data-open-modal data-scramble>
+                  <span data-scramble-text>Enviar mensagem</span>
+                  <svg class="cta-link__arrow" aria-hidden="true"><use href="#icon-arrow-tr" /></svg>
+                </button>
+              </div>
+
+              <div class="foot__cols">
+                <div class="foot__col">
+                  <span class="foot__cap">Navegação</span>
+                  <ul class="foot__list">
+                    <li><a href="#home" class="foot__link" data-scramble><span data-scramble-text>Início</span>*,</a></li>
+                    <li><a href="#projetos" class="foot__link" data-scramble><span data-scramble-text>Projetos</span>*,</a></li>
+                    <li><a href="#stack" class="foot__link" data-scramble><span data-scramble-text>Stack</span>*,</a></li>
+                    <li><a href="#trajetoria" class="foot__link" data-scramble><span data-scramble-text>Trajetória</span>*,</a></li>
+                    <li><a href="#sobre" class="foot__link" data-scramble><span data-scramble-text>Perfil</span>*,</a></li>
+                  </ul>
+                </div>
+
+                <div class="foot__col">
+                  <span class="foot__cap">Conexões</span>
+                  <ul class="foot__list">
+                    <li>
+                      <a
+                        href="https://www.instagram.com/acc.gustavo"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="foot__link"
+                        data-scramble
+                      >
+                        <span data-scramble-text>Instagram</span>*,
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="https://github.com/lg-devhub"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="foot__link"
+                        data-scramble
+                      >
+                        <span data-scramble-text>GitHub</span>*,
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="https://www.linkedin.com/in/luiz-gustavo-de-oliveira-abab43259"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="foot__link"
+                        data-scramble
+                      >
+                        <span data-scramble-text>LinkedIn</span>*,
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="https://busca-cv-lattes.cnpq.br/curriculo/5183767995308098"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="foot__link"
+                        data-scramble
+                      >
+                        <span data-scramble-text>Lattes</span>*,
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="https://wa.me/5512988447320"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="foot__link"
+                        data-scramble
+                      >
+                        <span data-scramble-text>WhatsApp</span>*,
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="foot__bar">
+              <span>© 2026 Luiz Gustavo de Oliveira · Taubaté – SP, Brasil.</span>
+              <div class="foot__legal-links">
+                <a href="mailto:ogusta321@gmail.com">ogusta321@gmail.com</a>
+                <a href="tel:+5512988447320">+55 (12) 98844-7320</a>
+                <a
+                  href="https://www.linkedin.com/in/luiz-gustavo-de-oliveira-abab43259"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  LinkedIn
+                </a>
+                <a
+                  href="https://github.com/lg-devhub"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  GitHub
+                </a>
+              </div>
+            </div>
+          </footer>
+        </div>
+      </section>
+    </main>
+
+    <!-- Controle minimalista flutuante do vídeo/som de fundo (aparece em #contato) -->
+    <div id="cta-audio-bar" class="cta-audio corners" role="region" aria-label="Controles do vídeo de fundo">
+      <span class="corner corner--tl" aria-hidden="true"></span>
+      <span class="corner corner--tr" aria-hidden="true"></span>
+      <span class="corner corner--bl" aria-hidden="true"></span>
+      <span class="corner corner--br" aria-hidden="true"></span>
+
+      <button
+        id="cta-sound-btn"
+        type="button"
+        class="cta-audio__btn"
+        aria-pressed="false"
+        aria-label="Ativar ou silenciar som do vídeo de fundo"
+      >
+        <span class="cta-audio__eq" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+        <span id="cta-sound-label" class="cta-audio__label">Ativar som</span>
+      </button>
+
+      <div class="cta-audio__vol-wrap" title="Volume do som ambiente">
+        <input
+          id="cta-volume"
+          class="cta-audio__slider"
+          type="range"
+          min="0"
+          max="100"
+          value="100"
+          aria-label="Volume do som ambiente"
+        />
+      </div>
+
+      <button
+        id="cta-play-btn"
+        type="button"
+        class="cta-audio__icon-btn"
+        aria-label="Pausar ou reproduzir vídeo de fundo"
+        title="Pausar / Reproduzir"
+      >
+        <svg id="cta-icon-pause" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <rect x="3.5" y="3" width="3" height="10" />
+          <rect x="9.5" y="3" width="3" height="10" />
+        </svg>
+        <svg id="cta-icon-play" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" style="display: none">
+          <polygon points="4,2.8 13,8 4,13.2" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Modal de Contato -->
+    <div id="book-modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modal-title">
+      <div class="modal__panel corners">
+        <span class="corner corner--tl" aria-hidden="true"></span>
+        <span class="corner corner--tr" aria-hidden="true"></span>
+        <span class="corner corner--bl" aria-hidden="true"></span>
+        <span class="corner corner--br" aria-hidden="true"></span>
+
+        <div class="modal__top">
+          <span class="tag">Contato · Estágio em TI</span>
+          <button id="modal-close" class="modal__close" type="button" aria-label="Fechar janela">ESC ✕</button>
+        </div>
+
+        <h3 id="modal-title" class="modal__title title-grad">Fale com Luiz Gustavo</h3>
+        <p class="modal__subtitle">
+          Taubaté – SP, Brasil · Aberto a oportunidades de estágio em desenvolvimento de software,
+          arquitetura de sistemas e operações de TI.
+        </p>
+
+        <!-- Canais diretos -->
+        <div class="modal__channels">
+          <a href="https://wa.me/5512988447320" target="_blank" rel="noopener noreferrer" class="channel-pill">
+            WhatsApp ↗
+          </a>
+          <a
+            href="https://www.linkedin.com/in/luiz-gustavo-de-oliveira-abab43259"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="channel-pill"
+          >
+            LinkedIn ↗
+          </a>
+          <a href="https://github.com/lg-devhub" target="_blank" rel="noopener noreferrer" class="channel-pill">
+            GitHub ↗
+          </a>
+          <a href="https://www.instagram.com/acc.gustavo" target="_blank" rel="noopener noreferrer" class="channel-pill">
+            Instagram ↗
+          </a>
+          <a
+            href="https://busca-cv-lattes.cnpq.br/curriculo/5183767995308098"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="channel-pill"
+          >
+            Lattes ↗
+          </a>
+          <button id="copy-email-btn" type="button" class="channel-pill">
+            Copiar e-mail
+          </button>
+        </div>
+
+        <form id="modal-form" class="modal__form" novalidate>
+          <!-- Campo honeypot invisível anti-spam -->
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display: none" aria-hidden="true" />
+
+          <div class="modal__field">
+            <label for="f-name">Nome / Empresa</label>
+            <input id="f-name" name="name" type="text" required autocomplete="name" placeholder="Seu nome ou recrutamento" />
+          </div>
+          <div class="modal__field">
+            <label for="f-email">Seu e-mail</label>
+            <input id="f-email" name="email" type="email" required autocomplete="email" placeholder="nome@empresa.com.br" />
+          </div>
+          <div class="modal__field">
+            <label for="f-notes">Mensagem</label>
+            <textarea id="f-notes" name="notes" required placeholder="Olá Luiz, gostaria de conversar sobre uma oportunidade de estágio..."></textarea>
+          </div>
+
+          <div id="modal-status" class="modal__status" role="alert" aria-live="polite"></div>
+
+          <div class="modal__actions">
+            <span class="modal__note">Envio direto para ogusta321@gmail.com</span>
+            <button id="modal-submit-btn" type="submit" class="cta-link">
+              <span id="modal-submit-label">Enviar mensagem</span>
+              <svg class="cta-link__arrow" aria-hidden="true"><use href="#icon-arrow-tr" /></svg>
+            </button>
+          </div>
+        </form>
+
+        <div id="modal-success" class="modal__success" role="status" aria-live="polite">
+          <h4 id="modal-success-title">Mensagem enviada ✓</h4>
+          <p id="modal-success-text">
+            Sua mensagem foi encaminhada diretamente para <strong>ogusta321@gmail.com</strong>.
+            Obrigado pelo contato — responderei em breve!
+          </p>
+          <div class="modal__success-actions">
+            <a href="https://wa.me/5512988447320" target="_blank" rel="noopener noreferrer" class="cta-link cta-link--sm">
+              <span>Chamar no WhatsApp</span>
+              <svg class="cta-link__arrow" aria-hidden="true"><use href="#icon-arrow-tr" /></svg>
+            </a>
+            <button id="modal-done" type="button" class="cta-link cta-link--sm">
+              <span>Voltar ao site</span>
+              <svg class="cta-link__arrow" aria-hidden="true"><use href="#icon-arrow-tr" /></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

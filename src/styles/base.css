@@ -1,0 +1,729 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background-color: var(--bg-deep);
+  color: var(--fg-primary);
+  font-family: var(--font-sans);
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  color-scheme: dark;
+  overflow-x: clip;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+body {
+  background-color: var(--bg-deep);
+  color: var(--fg-primary);
+  min-height: 100vh;
+  overflow-x: clip;
+  position: relative;
+}
+
+html.is-locked,
+html.is-locked body,
+html.is-entering,
+html.is-entering body {
+  overflow: hidden !important;
+  height: 100svh;
+}
+
+/* Dark atmospheric veil while waiting for the click on the LG cube (pure GPU transform + opacity) */
+.entry-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(16, 4, 2, 0.18) 0%, rgba(9, 2, 1, 0.88) 32%, rgba(5, 1, 0, 0.98) 68%);
+  opacity: 0;
+  transform: scale3d(1, 1, 1);
+  will-change: transform, opacity;
+  transition:
+    opacity 1.35s cubic-bezier(0.25, 0.1, 0.25, 1) 0.55s,
+    transform 1.95s cubic-bezier(0.28, 0.02, 0.2, 1) 0.2s;
+}
+
+html.is-locked .entry-veil {
+  opacity: 1;
+  transform: scale3d(1, 1, 1);
+  transition: none;
+}
+
+html.is-entering .entry-veil,
+html.is-entered .entry-veil {
+  opacity: 0;
+  transform: scale3d(2.6, 2.6, 1);
+}
+
+html.is-entered .entry-veil {
+  display: none;
+}
+
+/* Smooth slow camera depth zoom on WebGL copper-fiber stage (NO CSS filter blur — pure 60fps transform!) */
+.stage__canvas {
+  transform-origin: center center;
+  will-change: transform;
+}
+
+html.is-locked .stage__canvas {
+  transform: scale3d(0.94, 0.94, 1);
+}
+
+html.is-entering .stage__canvas {
+  animation: stageDiveIn 2.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+html.is-entered .stage__canvas {
+  transform: scale3d(1, 1, 1);
+  will-change: auto;
+}
+
+@keyframes stageDiveIn {
+  0% {
+    transform: scale3d(0.94, 0.94, 1);
+  }
+  15% {
+    transform: scale3d(0.915, 0.915, 1);
+  }
+  54% {
+    transform: scale3d(1.095, 1.095, 1);
+  }
+  100% {
+    transform: scale3d(1, 1, 1);
+  }
+}
+
+/* Full-screen Hexagonal / Isometric Portal Dive Tunnel (100% GPU compositor: transform + opacity only) */
+.portal-tunnel {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  overflow: hidden;
+  contain: layout style paint;
+  opacity: 0;
+  visibility: hidden;
+}
+
+html.is-entering .portal-tunnel {
+  opacity: 1;
+  visibility: visible;
+}
+
+.portal-tunnel__flash {
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 224, 206, 0.28) 0%,
+    rgba(255, 96, 36, 0.24) 34%,
+    rgba(160, 38, 8, 0.1) 60%,
+    transparent 76%
+  );
+  opacity: 0;
+  transform: scale3d(0.3, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+html.is-entering .portal-tunnel__flash {
+  animation: portalFlash 2.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes portalFlash {
+  0% { opacity: 0; transform: scale3d(0.3, 0.3, 1); }
+  20% { opacity: 0.6; transform: scale3d(1.2, 1.2, 1); }
+  52% { opacity: 0.8; transform: scale3d(5.2, 5.2, 1); }
+  100% { opacity: 0; transform: scale3d(10, 10, 1); }
+}
+
+.portal-cube {
+  position: absolute;
+  width: 126px;
+  height: 144px;
+  overflow: visible;
+  opacity: 0;
+  transform: scale3d(1, 1, 1);
+  will-change: transform, opacity;
+}
+
+html.is-entering .portal-cube {
+  animation: portalCubeDive 1.65s cubic-bezier(0.34, 0.02, 0.18, 1) forwards;
+}
+
+@keyframes portalCubeDive {
+  0% {
+    opacity: 0.96;
+    transform: scale3d(1.01, 1.01, 1) rotate(0deg);
+  }
+  18% {
+    opacity: 1;
+    transform: scale3d(0.9, 0.9, 1) rotate(0deg);
+  }
+  60% {
+    opacity: 0.68;
+    transform: scale3d(4.4, 4.4, 1) rotate(3deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale3d(15, 15, 1) rotate(7deg);
+  }
+}
+
+.portal-frame {
+  position: absolute;
+  width: 136px;
+  height: 156px;
+  overflow: visible;
+  opacity: 0;
+  transform: scale3d(0.26, 0.26, 1);
+  will-change: transform, opacity;
+}
+
+html.is-entering .portal-frame--1 {
+  animation: portalFramePass 1.55s cubic-bezier(0.32, 0.02, 0.18, 1) 0.24s forwards;
+}
+html.is-entering .portal-frame--2 {
+  animation: portalFramePass 1.58s cubic-bezier(0.32, 0.02, 0.18, 1) 0.44s forwards;
+}
+html.is-entering .portal-frame--3 {
+  animation: portalFramePass 1.6s cubic-bezier(0.32, 0.02, 0.18, 1) 0.64s forwards;
+}
+html.is-entering .portal-frame--4 {
+  animation: portalFramePass 1.62s cubic-bezier(0.32, 0.02, 0.18, 1) 0.84s forwards;
+}
+
+@keyframes portalFramePass {
+  0% {
+    opacity: 0;
+    transform: scale3d(0.24, 0.24, 1);
+  }
+  28% {
+    opacity: 0.72;
+    transform: scale3d(0.92, 0.92, 1);
+  }
+  70% {
+    opacity: 0.34;
+    transform: scale3d(4.8, 4.8, 1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale3d(14, 14, 1);
+  }
+}
+
+/* Skip full-screen SVG mix-blend grain during entry (WebGL shader already draws fine 35mm grain!) */
+html.is-locked .grain-overlay,
+html.is-entering .grain-overlay {
+  display: none;
+}
+
+html.has-cursor,
+html.has-cursor a,
+html.has-cursor button,
+html.has-cursor [role="button"],
+html.has-cursor input,
+html.has-cursor textarea {
+  cursor: none !important;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+a:focus:not(:focus-visible),
+button:focus:not(:focus-visible) {
+  outline: none;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 1px solid rgba(242, 227, 224, 0.55);
+  outline-offset: 4px;
+}
+
+img,
+svg,
+canvas {
+  display: block;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #140805;
+}
+::-webkit-scrollbar-thumb {
+  background: #6c615f;
+  border-radius: 999px;
+  border: 2px solid #140805;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #928482;
+}
+
+/* =========================================
+   Fixed WebGL / Canvas Atmospheric Stage
+   ========================================= */
+.stage {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100lvh;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: var(--bg-base);
+}
+
+.stage__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Subtle fallback backdrop in case image/GL hasn't painted yet */
+.stage__fallback {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(62% 72% at 6% 12%, rgba(212, 86, 22, 0.72), transparent 62%),
+    radial-gradient(68% 58% at 92% 78%, rgba(224, 96, 24, 0.78), transparent 58%),
+    radial-gradient(50% 45% at 58% 72%, rgba(168, 56, 14, 0.65), transparent 64%),
+    linear-gradient(180deg, #120402 0%, #1a0603 55%, #3d1205 100%);
+  opacity: 1;
+  transition: opacity 0.6s ease;
+}
+
+.stage.is-ready .stage__fallback {
+  opacity: 0;
+}
+
+/* Global ultra-fine analog grain overlay above sections */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100lvh;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0.055;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+/* Main scrolling layer sits above fixed stage */
+main.page {
+  position: relative;
+  z-index: 2;
+}
+
+/* =========================================
+   Preloader Curtain
+   ========================================= */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(180deg, #0d0d0d 22.18%, #6d1805 92%, #f33809 141.54%);
+  transition: opacity 0.75s var(--ease-expo), visibility 0.75s var(--ease-expo);
+}
+
+.preloader.is-done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.preloader__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.preloader__logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--fg-primary);
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.08em;
+}
+
+.preloader__bar {
+  width: 112px;
+  height: 1px;
+  background: rgba(242, 227, 224, 0.2);
+  overflow: hidden;
+  position: relative;
+}
+
+.preloader__fill {
+  position: absolute;
+  inset: 0;
+  background: var(--fg-primary);
+  transform-origin: left;
+  transform: scaleX(0);
+  animation: preloadBar 0.75s var(--ease-expo) forwards;
+}
+
+@keyframes preloadBar {
+  0% { transform: scaleX(0); }
+  100% { transform: scaleX(1); }
+}
+
+/* =========================================
+   Custom Blend-Mode Cursor
+   ========================================= */
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 200;
+  pointer-events: none;
+  mix-blend-mode: difference;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  will-change: transform;
+}
+
+html.has-cursor .cursor.is-visible {
+  opacity: 1;
+}
+
+.cursor__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ffffff;
+  transform: translate(-50%, -50%) scale(1);
+  transition: transform 0.32s var(--ease-expo);
+}
+
+.cursor.is-link .cursor__dot {
+  transform: translate(-50%, -50%) scale(3.2);
+}
+
+/* =========================================
+   Shared Editorial Utilities
+   ========================================= */
+.title-grad {
+  background: linear-gradient(180deg, #f2e3e0 50.568%, rgba(242, 227, 224, 0.72) 165.34%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.title-accent {
+  color: var(--fg-muted-accent);
+}
+
+/* Reveal mask animation for lines (extra bottom room prevents descender clipping on g/y/p) */
+.reveal-line {
+  display: inline-block;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+  padding-right: 0.04em;
+  margin-right: -0.04em;
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 45%, transparent 62%, transparent 100%);
+  mask-image: linear-gradient(90deg, #000 0%, #000 45%, transparent 62%, transparent 100%);
+  -webkit-mask-size: 260% 100%;
+  mask-size: 260% 100%;
+  -webkit-mask-position: 100% 0;
+  mask-position: 100% 0;
+  opacity: 0.15;
+  transform: translateY(10px);
+  transition:
+    -webkit-mask-position 1.05s var(--ease-expo),
+    mask-position 1.05s var(--ease-expo),
+    opacity 0.9s var(--ease-expo),
+    transform 0.95s var(--ease-expo);
+}
+
+.is-revealed .reveal-line,
+.reveal-line.is-revealed {
+  -webkit-mask-position: 0% 0;
+  mask-position: 0% 0;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-line[data-delay="1"] {
+  transition-delay: 0.12s;
+}
+.reveal-line[data-delay="2"] {
+  transition-delay: 0.22s;
+}
+
+/* Eyebrow Tag */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  line-height: 14px;
+  font-weight: 500;
+  letter-spacing: -0.36px;
+  color: var(--fg-primary);
+  border: 1px solid rgba(242, 227, 224, 0.85);
+  padding: 2px 5px;
+  white-space: nowrap;
+}
+
+.tag--num {
+  min-width: 21px;
+  height: 18px;
+  padding: 1px 3px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Lead-in Dot + Line + Boxed Number (`•─[01]`) */
+.step-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  color: var(--fg-primary);
+}
+
+.step-badge__lead {
+  display: inline-flex;
+  align-items: center;
+}
+
+.step-badge__dot {
+  width: 3px;
+  height: 3px;
+  background: var(--fg-primary);
+  border-radius: 50%;
+}
+
+.step-badge__stem {
+  width: 11px;
+  height: 1px;
+  background: rgba(242, 227, 224, 0.72);
+}
+
+/* Vertical pin badge for Process timeline */
+.pin-badge {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pin-badge__dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--fg-primary);
+}
+
+.pin-badge__stem {
+  width: 1px;
+  height: 12px;
+  background: rgba(242, 227, 224, 0.75);
+}
+
+/* Four Crisp L-Bracket Corner Ticks */
+.corners {
+  position: relative;
+}
+
+.corner {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  pointer-events: none;
+  z-index: 4;
+  transition: opacity 0.45s ease;
+}
+
+.corner--tl {
+  top: -1px;
+  left: -1px;
+  border-top: 1px solid var(--corner-color);
+  border-left: 1px solid var(--corner-color);
+}
+
+.corner--tr {
+  top: -1px;
+  right: -1px;
+  border-top: 1px solid var(--corner-color);
+  border-right: 1px solid var(--corner-color);
+}
+
+.corner--bl {
+  bottom: -1px;
+  left: -1px;
+  border-bottom: 1px solid var(--corner-color);
+  border-left: 1px solid var(--corner-color);
+}
+
+.corner--br {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 1px solid var(--corner-color);
+  border-right: 1px solid var(--corner-color);
+}
+
+/* Dot Grid Surface Pattern */
+.dot-matrix {
+  background-image: radial-gradient(rgba(242, 227, 224, 0.14) 0.7px, transparent 0.7px);
+  background-size: 9px 9px;
+}
+
+/* Underlined Action Link (`Book a call ↗`) */
+.cta-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: -0.96px;
+  color: var(--fg-primary);
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(242, 227, 224, 0.6);
+  transition: color 0.3s ease, border-color 0.3s ease;
+  white-space: nowrap;
+}
+
+.cta-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: var(--fg-primary);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.45s var(--ease-expo);
+}
+
+.cta-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.cta-link__arrow {
+  width: 11px;
+  height: 11px;
+  flex-shrink: 0;
+  transition: transform 0.38s var(--ease-expo);
+}
+
+.cta-link:hover .cta-link__arrow {
+  transform: translate(2px, -2px);
+}
+
+.cta-link--sm {
+  font-size: 14px;
+  line-height: 18px;
+  letter-spacing: -0.64px;
+  gap: 16px;
+}
+
+.cta-link--lg {
+  font-size: 24px;
+  line-height: 32px;
+  letter-spacing: -1.44px;
+  gap: 28px;
+  padding-bottom: 6px;
+}
+
+.cta-link--lg .cta-link__arrow {
+  width: 14px;
+  height: 14px;
+}
+
+/* Logo Mark */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--fg-primary);
+  user-select: none;
+}
+
+.logo__mark {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.logo__wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  font-size: 17.8px;
+  line-height: 22px;
+  font-weight: 500;
+  letter-spacing: -1.35px;
+  transform: translateY(2px);
+}
+
+.logo__tm {
+  font-size: 10.5px;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: 0;
+  margin-left: 1px;
+  transform: translateY(-6px);
+  opacity: 0.92;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .preloader { display: none; }
+  .reveal-line {
+    -webkit-mask-image: none;
+    mask-image: none;
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

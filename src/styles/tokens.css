@@ -1,0 +1,49 @@
+:root {
+  /* Core Palette */
+  --bg-deep: #0c0302;
+  --bg-void: #090301;
+  --bg-base: #1a0805;
+  --fg-primary: #f2e3e0;
+  --fg-primary-70: rgba(242, 227, 224, 0.7);
+  --fg-primary-80: rgba(242, 227, 224, 0.8);
+  --fg-warm: #ecc0b7;
+  --fg-secondary: #eeeeee;
+  --fg-muted-accent: #bf8276;
+  --accent-red: #ff1400;
+  --accent-ember: #ff3c00;
+  --accent-copper: #c0431d;
+
+  /* Structural Lines */
+  --line-subtle: rgba(255, 255, 255, 0.1);
+  --line-header: rgba(255, 255, 255, 0.15);
+  --line-warm: rgba(242, 227, 224, 0.12);
+  --line-warm-strong: rgba(242, 227, 224, 0.22);
+  --line-axis: rgba(242, 227, 224, 0.26);
+  --corner-color: rgba(242, 227, 224, 0.92);
+
+  /* Layout */
+  --pad: 20px;
+  --header-h: 74px;
+  --container-sm: 926px;
+  --container-lg: 1164px;
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-plex: 'IBM Plex Sans', 'Inter', sans-serif;
+
+  /* Motion */
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Dynamic scroll variables updated via JS */
+  --hp: 0;
+  --fog: 0;
+}
+
+@media (max-width: 720px) {
+  :root {
+    --pad: 16px;
+    --header-h: 66px;
+  }
+}

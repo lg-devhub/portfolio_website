@@ -1,0 +1,50 @@
+# Dependências
+node_modules/
+.pnp
+.pnp.*
+
+# Build de produção
+dist/
+dist-ssr/
+*.local
+
+# Vercel
+.vercel
+
+# Variáveis de ambiente (mantenha apenas .env.example no repositório)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Logs e caches
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.vite/
+.cache/
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores / IDEs
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Vídeo original de 419 MB (excede o limite de 100 MB do GitHub)
+# Para usar o vídeo na Vercel:
+#   Opção A: defina VITE_BG_VIDEO_URL nas Environment Variables da Vercel (ex: Vercel Blob / Cloudflare R2 / Cloudinary)
+#   Opção B: comprima o vídeo para < 40 MB e salve em public/assets/1207.mp4
+assets/1207.mp4

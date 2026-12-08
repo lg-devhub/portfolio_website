@@ -1,0 +1,21 @@
+{
+  "name": "portfolio-luiz-gustavo",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Portfólio pessoal de Luiz Gustavo de Oliveira — Suporte em TI e Análise e Desenvolvimento de Sistemas.",
+  "type": "module",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "dev": "vite --port 5173",
+    "build": "vite build",
+    "preview": "vite preview --port 4173"
+  },
+  "dependencies": {
+    "lenis": "^1.3.1"
+  },
+  "devDependencies": {
+    "vite": "^6.2.0"
+  }
+}
