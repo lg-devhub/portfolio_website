@@ -839,7 +839,7 @@ export function initAnimations(stage) {
 
   if (ctaSection && ctaVideo) {
     const envVideoUrl = (import.meta.env?.VITE_BG_VIDEO_URL || '').trim();
-    const defaultVideoSrc = ctaVideo.dataset.defaultSrc || '/assets/1207.mp4';
+    const defaultVideoSrc = ctaVideo.dataset.defaultSrc || '/assets/1207.mp4?v=2';
     const resolvedVideoSrc = envVideoUrl || defaultVideoSrc;
     if (resolvedVideoSrc) {
       ctaVideo.src = resolvedVideoSrc;
