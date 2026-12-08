@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
+import contactHandler from './api/contact.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootAssetsDir = path.resolve(__dirname, 'assets');
@@ -101,14 +102,28 @@ function streamLocalMediaMiddleware(req, res, next) {
   pipeRange(0, total - 1);
 }
 
+function localApiContactMiddleware(req, res, next) {
+  const urlPath = (req.url || '').split('?')[0];
+  if (urlPath !== '/api/contact') return next();
+  Promise.resolve(contactHandler(req, res)).catch(() => {
+    if (!res.writableEnded) {
+      res.statusCode = 500;
+      res.setHeader('Content-Type', 'application/json; charset=utf-8');
+      res.end(JSON.stringify({ success: false, message: 'Erro interno no envio local.' }));
+    }
+  });
+}
+
 export default defineConfig({
   plugins: [
     {
       name: 'stream-root-assets-media',
       configureServer(server) {
+        server.middlewares.use(localApiContactMiddleware);
         server.middlewares.use(streamLocalMediaMiddleware);
       },
       configurePreviewServer(server) {
+        server.middlewares.use(localApiContactMiddleware);
         server.middlewares.use(streamLocalMediaMiddleware);
       },
     },

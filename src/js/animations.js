@@ -1282,12 +1282,10 @@ export function initAnimations(stage) {
     requestAnimationFrame(tickAudioFade);
   }
 
-  // 14. Interactive Contact Modal (real AJAX email delivery via FormSubmit FormData / Web3Forms + fallbacks)
+  // 14. Interactive Contact Modal (same-origin /api/contact Vercel Function — zero CORS!)
   const CONTACT_EMAIL = 'ogusta321@gmail.com';
+  const CONTACT_API_ENDPOINT = '/api/contact';
   const FORMSUBMIT_DIRECT = `https://formsubmit.co/${CONTACT_EMAIL}`;
-  const FORMSUBMIT_AJAX = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
-  // Opcional: configure VITE_WEB3FORMS_KEY no .env ou na Vercel (gratuito, sem ativação por domínio)
-  const WEB3FORMS_ACCESS_KEY = (import.meta.env?.VITE_WEB3FORMS_KEY || '').trim();
 
   const modal = document.getElementById('book-modal');
   const modalClose = document.getElementById('modal-close');
@@ -1489,67 +1487,35 @@ export function initAnimations(stage) {
     const timeoutId = window.setTimeout(() => controller.abort(), 20000);
 
     try {
-      let response;
-      if (WEB3FORMS_ACCESS_KEY) {
-        const w3 = new FormData();
-        w3.append('access_key', WEB3FORMS_ACCESS_KEY);
-        w3.append('name', name);
-        w3.append('email', email);
-        w3.append('message', notes);
-        w3.append('subject', subjectText);
-        response = await fetch('https://api.web3forms.com/submit', {
-          method: 'POST',
-          headers: { Accept: 'application/json' },
-          signal: controller.signal,
-          body: w3,
-        });
-      } else {
-        // FormData sem Content-Type manual evita preflight CORS OPTIONS (recomendado pelo FormSubmit)
-        const payload = new FormData();
-        payload.append('name', name);
-        payload.append('email', email);
-        payload.append('message', notes);
-        payload.append('_subject', subjectText);
-        payload.append('_template', 'table');
-        payload.append('_captcha', 'false');
+      const response = await fetch(CONTACT_API_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        signal: controller.signal,
+        body: JSON.stringify({
+          name,
+          email,
+          message: notes,
+          _honey: honey,
+        }),
+      });
 
-        response = await fetch(FORMSUBMIT_AJAX, {
-          method: 'POST',
-          headers: { Accept: 'application/json' },
-          signal: controller.signal,
-          body: payload,
-        });
-      }
+      const data = await response.json().catch(() => ({}));
 
-      const rawText = await response.text();
-      let data = {};
-      try {
-        data = JSON.parse(rawText);
-      } catch {
-        data = {};
-      }
-
-      const msg = String(data?.message || rawText || '').toLowerCase();
-      const needsActivation =
-        msg.includes('activat') ||
-        msg.includes('confirm your email') ||
-        msg.includes('activate form');
-      const isOk =
-        response.ok &&
-        (data?.success === true || data?.success === 'true');
-
-      if (needsActivation) {
+      if (data?.needsActivation) {
         if (modalSuccessTitle) modalSuccessTitle.textContent = 'Ativação única enviada';
         if (modalSuccessText) {
           modalSuccessText.innerHTML =
-            `Um link de confirmação foi enviado para <strong>${CONTACT_EMAIL}</strong> (verifique também o Spam). Clique em <em>Activate Form</em> uma única vez e os próximos envios chegarão normalmente.`;
+            `Um link de confirmação foi enviado para <strong>${CONTACT_EMAIL}</strong> (verifique também o Spam). Clique em <em>Activate Form</em> uma única vez e os próximos envios chegarão automaticamente.`;
         }
         modalForm.style.display = 'none';
         modalSuccess?.classList.add('is-visible');
         return;
       }
 
-      if (isOk) {
+      if (response.ok && data?.success === true) {
         if (modalSuccessTitle) modalSuccessTitle.textContent = 'Mensagem enviada ✓';
         if (modalSuccessText) {
           modalSuccessText.innerHTML =
@@ -1560,22 +1526,23 @@ export function initAnimations(stage) {
         return;
       }
 
-      const serverMsg = typeof data?.message === 'string' && data.message.trim()
-        ? data.message.trim()
-        : `HTTP ${response.status}`;
+      const serverMsg =
+        typeof data?.message === 'string' && data.message.trim()
+          ? data.message.trim()
+          : `Erro ao enviar (HTTP ${response.status})`;
       throw new Error(serverMsg);
     } catch (err) {
       let reason = 'Não foi possível concluir o envio automático agora';
       if (err && err.name === 'AbortError') {
         reason = 'O servidor de e-mail demorou para responder (tempo esgotado)';
       } else if (err instanceof TypeError) {
-        reason = 'Bloqueio de rede/CORS (pode ser VPN, bloqueador do Opera ou 1ª ativação em localhost)';
+        reason = 'Sem conexão com o servidor. Verifique sua internet';
       } else if (err && err.message) {
-        reason = `Servidor respondeu: ${err.message}`;
+        reason = err.message;
       }
 
       showModalError(
-        `${reason}. Clique em "Ativar / Enviar em nova aba ↗" para concluir direto pelo FormSubmit (ou use WhatsApp/e-mail):`,
+        `${reason}. Você também pode enviar clicando em uma das opções abaixo:`,
         fallbacks
       );
       if (modalSubmitBtn) modalSubmitBtn.disabled = false;

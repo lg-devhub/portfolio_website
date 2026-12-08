@@ -30,7 +30,7 @@ npm run preview
 1. Conecte este repositório em [vercel.com](https://vercel.com) (o arquivo `vercel.json` já configura `framework: vite`, cache de assets e headers de segurança).
 2. *(Opcional)* Adicione as variáveis de ambiente (veja `.env.example`):
    - `VITE_BG_VIDEO_URL`: URL pública do vídeo `.mp4` de fundo (ex.: **Vercel Blob**, **Cloudflare R2** ou **Cloudinary**), caso não queira versionar um arquivo grande no Git. Alternativamente, comprima o vídeo para `< 40 MB` (*H.264 / faststart*) e salve em `public/assets/1207.mp4`.
-   - `VITE_WEB3FORMS_KEY`: chave gratuita do [Web3Forms](https://web3forms.com/) para envio instantâneo de e-mails (se vazia, usa **FormSubmit**).
+   - `RESEND_API_KEY` *(recomendada)* ou `WEB3FORMS_KEY`: chave gratuita do [Resend](https://resend.com/) ou [Web3Forms](https://web3forms.com/) usada no servidor (`/api/contact`, zero CORS e sem expor chave no navegador). Se ambas estiverem vazias, `/api/contact` usa **FormSubmit** *server-to-server*.
 3. Publique (`Deploy`). Se usar FormSubmit, faça um primeiro envio de teste no site publicado e clique em **Activate Form** no e-mail enviado para `ogusta321@gmail.com`.
 
 ## Contato
